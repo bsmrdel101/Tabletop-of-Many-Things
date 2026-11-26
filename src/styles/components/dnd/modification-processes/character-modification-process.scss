@@ -137,4 +137,30 @@
       margin: 0 0 0.3rem 1rem;
     }
   }
+
+  .backgrounds-step {
+    width: 100%;
+
+    &__background-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-right: 5rem;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    &__background-option {
+      display: flex;
+      flex-direction: column;
+      white-space: pre;
+
+      h3 {
+        margin: 0.5rem 0 0;
+        text-align: start;
+      }
+    }
+  }
 }

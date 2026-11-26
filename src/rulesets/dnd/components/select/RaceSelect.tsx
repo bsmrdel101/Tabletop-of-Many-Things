@@ -1,7 +1,7 @@
 import Select from "@/components/library/select/Select";
 import { gameAtom } from "@/scripts/atoms/state";
 import { useAtom } from "jotai";
-import { getRaceById, getSubraceById } from "../../services/racesService";
+import { getRaceById, getSubraceById } from "../../../5e/services/racesService";
 import { useEffect, useState } from "react";
 
 interface Props extends SelectHTML {

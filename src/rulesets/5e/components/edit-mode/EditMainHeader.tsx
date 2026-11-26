@@ -15,7 +15,7 @@ import RaceSelect from "@/rulesets/dnd/components/select/RaceSelect";
 import { alert } from "@/scripts/tools/popups";
 import { useQuery } from "@tanstack/react-query";
 import { getClasses } from "../../services/classesService";
-import { getRaces } from "@/rulesets/dnd/services/racesService";
+import { getRaces } from "@/rulesets/5e/services/racesService";
 
 interface Props {
   characterId: number
@@ -41,7 +41,7 @@ function EditMainHeader({ characterId, characterImg, characterName, characterCla
 
   const { data: classes = [] } = useQuery<Class_5e[]>({
     queryKey: ['classes', game],
-    queryFn: () => getClasses({ gameId: game?.pubId ?? null, worldId: game?.worldId ?? null, userContent: true })
+    queryFn: () => getClasses({ gameId: game?.pubId ?? null, worldId: game?.worldId ?? null })
   });
 
   const { data: races = [] } = useQuery<Race_5e[]>({
@@ -50,7 +50,6 @@ function EditMainHeader({ characterId, characterImg, characterName, characterCla
       const search = {
         gameId: game!.pubId,
         worldId: game!.worldId,
-        userContent: false,
         name: null
       };
       return await getRaces(search);

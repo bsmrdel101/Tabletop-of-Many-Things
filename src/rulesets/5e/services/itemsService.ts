@@ -3,11 +3,11 @@ import api from "@/scripts/config/axios";
 export interface SearchItems_5e {
   gameId: string | null
   worldId: string | null
-  userContent: boolean
-  name: string | null
-  type: EquipmentCategory_dnd | null
-  weaponType: WeaponType_dnd | null
-  rarity: Rarity_dnd | null
+  hideMyContent?: boolean
+  name?: string | null
+  type?: EquipmentCategory_dnd | null
+  weaponType?: WeaponType_dnd | null
+  rarity?: Rarity_dnd | null
 }
 
 
@@ -15,6 +15,7 @@ export interface SearchItems_5e {
 
 export const searchItems = async (params: SearchItems_5e): Promise<Item_5e[]> => {
   try {
+    params = { ...params, hideMyContent: Boolean(params.hideMyContent) };
     const res = await api.get(`/api/v1/5e/items`, { params });
     return res.data;
   } catch (error) {

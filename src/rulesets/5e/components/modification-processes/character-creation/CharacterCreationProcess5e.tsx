@@ -12,7 +12,8 @@ import { useAtom } from "jotai";
 import { characterCreationProcess5eAtom, gameAtom } from "@/scripts/atoms/state";
 import { useQuery } from "@tanstack/react-query";
 import { getClasses } from "@/rulesets/5e/services/classesService";
-import { getRaces } from "@/rulesets/dnd/services/racesService";
+import { getRaces } from "@/rulesets/5e/services/racesService";
+import { getBackgrounds } from "@/rulesets/5e/services/backgroundsService";
 
 interface Props {
   showCharacterCreation: boolean
@@ -38,7 +39,7 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
 
   const { data: classes = [] } = useQuery<Class_5e[]>({
     queryKey: ['classes', game],
-    queryFn: () => getClasses({ gameId: game?.pubId ?? null, worldId: game?.worldId ?? null, userContent: true })
+    queryFn: () => getClasses({ gameId: game?.pubId ?? null, worldId: game?.worldId ?? null })
   });
 
   const { data: races = [] } = useQuery<Race_5e[]>({
@@ -46,11 +47,20 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
     queryFn: async () => {
       const search = {
         gameId: game?.pubId ?? null,
-        worldId: game?.worldId ?? null,
-        userContent: false,
-        name: null
+        worldId: game?.worldId ?? null
       };
       return await getRaces(search);
+    }
+  });
+
+  const { data: backgrounds = [] } = useQuery<Background_5e[]>({
+    queryKey: ['backgrounds', game],
+    queryFn: async () => {
+      const search = {
+        gameId: game?.pubId ?? null,
+        worldId: game?.worldId ?? null
+      };
+      return await getBackgrounds(search);
     }
   });
 
@@ -117,6 +127,7 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
         <BackgroundStep
           character={character}
           updateCharacter={updateCharacter}
+          backgrounds={backgrounds}
         />
       ),
       changesRequired: changesRequired.background

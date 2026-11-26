@@ -11,7 +11,7 @@ interface Props {
 
 export default function RaceStep({ character, updateCharacter, races }: Props) {
   useEffect(() => {
-    if (character.subrace?.id && character.subrace.id === character.race?.id) return;
+    if (character.subrace?.id && character.subrace.raceId === character.race?.id) return;
     updateCharacter({ ...character, subrace: null });
   }, [character.race]);
 
@@ -28,7 +28,7 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
                 <Button
                   variants={['dark']}
                   style={isSelectedRace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                  onClick={() => updateCharacter({ ...character, race: race })}
+                  onClick={() => updateCharacter({ ...character, race })}
                 >
                   { race.name }
                 </Button>
@@ -45,7 +45,7 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
                           key={subrace.id}
                           variants={['dark', 'small']}
                           style={isSelectedSubrace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                          onClick={() => updateCharacter({ ...character, subrace: subrace })}
+                          onClick={() => updateCharacter({ ...character, subrace })}
                         >
                           { subrace.name }
                         </Button>

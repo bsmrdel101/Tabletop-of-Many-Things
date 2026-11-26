@@ -15,7 +15,7 @@ type CharacterDraft_5e = {
   race: Race_5e | null
   subrace: Subrace_5e | null
   classes: PlayerClass_5e[]
-  background: PlayerBackground_5e | null
+  background: Background_5e | null
   feats: Feat_5e[]
   traits: Trait_dnd[]
   features: Feature_dnd[]
@@ -103,6 +103,7 @@ type PlayerRace_5e = {
 
 type Subrace_5e = {
   id: number
+  raceId: number
   name: string
   source: Source
   description: string | null
@@ -124,14 +125,16 @@ type Background_5e = {
   name: string
   source: Source
   description: string | null
-  proficiencies: string | null
-  languages: string[]
-  equipment: Item_5e[]
+  proficiencies: Prof_dnd[]
+  languageOptionsCount: number
+  startingItems: ItemSelection_dnd[]
+  startingItemChoices: ItemChoices_dnd[]
   features: NameDesc[]
-  personalityTraits: string | null
-  ideals: string | null
-  bonds: string | null
-  flaws: string | null
+  personalityTraits: { amount: number, options: string[] }[]
+  ideals: { amount: number, options: { desc: string, alignments: string[] }[] }[]
+  bonds: { amount: number, options: string[] }[]
+  flaws: { amount: number, options: string[] }[]
+  startingGold: number
 };
 
 type PlayerBackground_5e = {

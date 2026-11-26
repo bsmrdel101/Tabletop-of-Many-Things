@@ -3,7 +3,7 @@ import api from "@/scripts/config/axios";
 interface GetAllClasses {
   gameId: string | null
   worldId: string | null
-  userContent: boolean
+  hideMyContent?: boolean
 }
 
 
@@ -11,6 +11,7 @@ interface GetAllClasses {
 
 export const getClasses = async (params: GetAllClasses): Promise<Class_5e[]> => {
   try {
+    params = { ...params, hideMyContent: Boolean(params.hideMyContent) };
     const res = await api.get(`/api/v1/5e/classes`, { params });
     return res.data;
   } catch (error) {
