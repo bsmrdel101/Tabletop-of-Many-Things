@@ -30,8 +30,8 @@ export default function ProfChoices({ character, profChoices, onChange, type, so
     return getAllOwned(name).some((p) => p.source === source);
   };
 
-  const isOwnedByOtherSource = (name: string) => {
-    return getAllOwned(name).some((p) => p.source !== source);
+  const getOtherSource = (name: string) => {
+    return getAllOwned(name).find((p) => p.source !== source)?.source;
   };
 
   const selectedCount = profChoices.options.filter((option) => {
@@ -75,11 +75,12 @@ export default function ProfChoices({ character, profChoices, onChange, type, so
             );
           }
 
-          const isChecked = isOwnedByThisSource(name) || isOwnedByOtherSource(name);
-          const isDisabled = isOwnedByOtherSource(name) || (!isChecked && maxReached);
+          const otherSource = getOtherSource(name);
+          const isChecked = isOwnedByThisSource(name) || !!otherSource;
+          const isDisabled = !!otherSource || (!isChecked && maxReached);
 
           return (
-            <div key={i} style={{ border: '1px solid black', padding: '0.2rem', borderRadius: '0.2rem' }}>
+            <div key={i} style={{ border: '1px solid black', padding: '0.2rem', borderRadius: '0.2rem', display: 'flex' }}>
               <Checkbox
                 label={name}
                 checked={isChecked}
@@ -89,6 +90,10 @@ export default function ProfChoices({ character, profChoices, onChange, type, so
                   onChange(name, e.target.checked, type);
                 }}
               />
+
+              {(isChecked && isDisabled) &&
+                <p><em style={{ fontSize: 'var(--font-xsm)' }}>({ otherSource })</em></p>
+              }
             </div>
           );
         })}

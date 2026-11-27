@@ -126,6 +126,8 @@ type Background_5e = {
   source: Source
   description: string | null
   proficiencies: Prof_dnd[]
+  profChoices: ProfChoice_dnd[]
+  skills: Skill_dnd[]
   languageOptionsCount: number
   startingItems: ItemSelection_dnd[]
   startingItemChoices: ItemChoices_dnd[]

@@ -45,18 +45,19 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
     if (!character.classes.some((c) => c.classId === selectedClass.id)) return;
 
     const updatedClasses = character.classes
-      .map((c) => {
-        if (c.classId !== selectedClass.id) return c;
-        return { ...c, lvl: c.lvl - 1 };
-      })
-      .filter((c) => c.lvl > 0);
-
+    .map((c) => {
+      if (c.classId !== selectedClass.id) return c;
+      return { ...c, lvl: c.lvl - 1 };
+    })
+    .filter((c) => c.lvl > 0);
+    
+    const source = selectedClass.name.toLowerCase();
     const proficiencies = {
-      weapons: [],
-      armor: [],
-      tools: [],
-      instruments: [],
-      vehicles: []
+      weapons: character.proficiencies.weapons.filter((prof) => prof.source !== source),
+      armor: character.proficiencies.armor.filter((prof) => prof.source !== source),
+      tools: character.proficiencies.tools.filter((prof) => prof.source !== source),
+      instruments: character.proficiencies.instruments.filter((prof) => prof.source !== source),
+      vehicles: character.proficiencies.vehicles.filter((prof) => prof.source !== source)
     };
 
     const isPrimaryClass = character.classes[0].classId === selectedClass.id;
@@ -66,7 +67,8 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
       setProcess((prev) => ({ ...prev, selectedChoices: {} }));
     }
 
-    updateCharacter({ ...character, classes: updatedClasses, skills: [], proficiencies, items });
+    const skills = character.skills.filter((skill) => skill.source !== source);
+    updateCharacter({ ...character, classes: updatedClasses, skills, proficiencies, items });
   };
 
 

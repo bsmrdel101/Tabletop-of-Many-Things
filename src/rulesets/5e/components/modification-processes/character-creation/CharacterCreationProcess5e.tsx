@@ -29,10 +29,10 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
   const [changesRequired, setChangesRequired] = useState({
     setup: true,
     classes: true,
-    classOptions: true,
     race: true,
     subrace: true,
     background: true,
+    classOptions: true,
     abilityScore: true,
     features: true
   });
@@ -68,10 +68,10 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
     setChangesRequired({
       setup: !isSetupComplete(character),
       classes: !isClassesComplete(character),
-      classOptions: !isClassOptionsComplete(character, classes, process),
       race: !isRaceComplete(character),
       subrace: !isRaceComplete(character),
       background: !isBackgroundComplete(character),
+      classOptions: !isClassOptionsComplete(character, classes, process),
       abilityScore: !isAbilityScoresComplete(character),
       features: !isFeaturesComplete(character)
     });
@@ -100,17 +100,6 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
       changesRequired: changesRequired.classes
     },
     {
-      name: 'Class Options',
-      content: (
-        <ClassOptionsStep
-          character={character}
-          updateCharacter={updateCharacter}
-        />
-      ),
-      changesRequired: changesRequired.classOptions,
-      disabled: character.classes.length === 0
-    },
-    {
       name: 'Race',
       content: (
         <RaceStep
@@ -131,6 +120,17 @@ export default function CharacterCreationProcess5e({ showCharacterCreation, setS
         />
       ),
       changesRequired: changesRequired.background
+    },
+    {
+      name: 'Class Options',
+      content: (
+        <ClassOptionsStep
+          character={character}
+          updateCharacter={updateCharacter}
+        />
+      ),
+      changesRequired: changesRequired.classOptions,
+      disabled: character.classes.length === 0
     },
     {
       name: 'Ability Scores',

@@ -9,6 +9,27 @@ interface Props {
 
 
 export default function BackgroundStep({ character, updateCharacter, backgrounds }: Props) {
+  const handleUpdateCharacter = (background: Background_5e) => {
+    // TODO: Add Skill_dnd to character skills intead of ProfSelectionDraft_dnd
+    const source = background.name.toLowerCase();
+    const skills = background.skills.map((skill) => ({ name: skill.name, source }));
+    const updatedCharacterSkills = character.skills.map((skill) => {
+      if (!skills.some((s) => skill.name === s.name)) return skill;
+      return { ...skill, source };
+    });
+    const newSkills = skills.filter((skill) => !updatedCharacterSkills.some((s) => s.name === skill.name));
+
+
+    
+    updateCharacter({
+      ...character,
+      background,
+      skills: [...updatedCharacterSkills, ...newSkills],
+      items: background.startingItems
+    });
+  };
+  
+
   return (
     <div className="backgrounds-step">
       <div style={{ display: 'flex' }}>
@@ -21,7 +42,7 @@ export default function BackgroundStep({ character, updateCharacter, backgrounds
                 <Button
                   variants={['dark']}
                   style={isSelectedBackground ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                  onClick={() => updateCharacter({ ...character, background })}
+                  onClick={() => handleUpdateCharacter(background)}
                 >
                   { background.name }
                 </Button>
@@ -33,13 +54,38 @@ export default function BackgroundStep({ character, updateCharacter, backgrounds
         {character.background &&
           <div style={{ width: '100%' }}>
             <h2 style={{ textDecoration: 'underline' }}>{ character.background.name }</h2>
-              <p style={{ whiteSpace: 'pre-wrap', marginBottom: '0.5rem' }}><em>{ character.background.description }</em></p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {character.background.description &&
+                <p style={{ whiteSpace: 'pre-wrap', marginBottom: '0.5rem' }}><em>{ character.background.description }</em></p>
+              }
+
+              {character.background.skills.length > 0 &&
+                <div>
+                  <p><strong>Skills</strong></p>
+                  <p>{ character.background.skills.map((skill) => skill.name).join(', ') }</p>
+                </div>
+              }
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {character.background.proficiencies.map((prof, i) => {
                   return <Proficiencies key={i} proficiencies={prof} noStyle={true} />;
                 })}
               </div>
+
+              {character.background.startingItems.length > 0 &&
+                <div>
+                  <p><strong>Items</strong></p>
+                  <ul style={{ textAlign: 'start' }}>
+                    {character.background.startingItems.map((item) => {
+                      return (
+                        <li key={item.itemId}>{ item.data.name }</li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              }
+            </div>
           </div>
         }
       </div>
