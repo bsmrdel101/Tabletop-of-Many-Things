@@ -21,6 +21,17 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
   const onClickAddClassLevel = (selectedClass: Class_5e) => {
     if (!notFullyLeveled) return;
 
+    const source = selectedClass.name.toLowerCase();
+    const proficiencies: ProfDraft_dnd = structuredClone(character.proficiencies);
+    
+    (Object.keys(selectedClass.proficiencies) as (keyof Prof_dnd)[]).forEach((type) => {
+      selectedClass.proficiencies[type].forEach((name) => {
+        if (!proficiencies[type].some((p) => p.name === name && p.source === source)) {
+          proficiencies[type].push({ name, source });
+        }
+      });
+    });
+
     if (!character.classes.some((c) => c.classId === selectedClass.id)) {
       const newClass = {
         classId: selectedClass.id,
@@ -30,14 +41,14 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
         subclass: null
       } as PlayerClass_5e;
 
-      updateCharacter({ ...character, classes: [...character.classes, newClass] });
+      updateCharacter({ ...character, classes: [...character.classes, newClass], proficiencies });
     } else {
       const updatedClasses = character.classes.map((c) => {
         if (c.classId !== selectedClass.id) return c;
         return { ...c, lvl: c.lvl + 1 };
       });
 
-      updateCharacter({ ...character, classes: updatedClasses });
+      updateCharacter({ ...character, classes: updatedClasses, proficiencies });
     }
   };
 

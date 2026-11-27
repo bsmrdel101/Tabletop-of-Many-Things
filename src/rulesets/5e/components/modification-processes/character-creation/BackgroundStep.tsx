@@ -19,13 +19,26 @@ export default function BackgroundStep({ character, updateCharacter, backgrounds
     });
     const newSkills = skills.filter((skill) => !updatedCharacterSkills.some((s) => s.name === skill.name));
 
-    
+    const proficiencies: ProfDraft_dnd = structuredClone(character.proficiencies);
+
+    background.proficiencies.forEach((backgroundProf) => {
+      (Object.keys(backgroundProf) as (keyof Prof_dnd)[]).forEach((type) => {
+        const existing = proficiencies[type];
+
+        backgroundProf[type].forEach((name) => {
+          if (!existing.some((p) => p.name === name && p.source === source)) {
+            existing.push({ name, source });
+          }
+        });
+      });
+    });
     
     updateCharacter({
       ...character,
       background,
       skills: [...updatedCharacterSkills, ...newSkills],
-      items: background.startingItems
+      items: background.startingItems,
+      proficiencies
     });
   };
   
