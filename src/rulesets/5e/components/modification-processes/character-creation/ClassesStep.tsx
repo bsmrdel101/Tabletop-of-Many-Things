@@ -61,7 +61,7 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
     };
 
     const isPrimaryClass = character.classes[0].classId === selectedClass.id;
-    const items = isPrimaryClass ? [] : character.items;
+    const items = character.items.filter((item) => item.source !== source);
 
     if (isPrimaryClass) {
       setProcess((prev) => ({ ...prev, selectedChoices: {} }));

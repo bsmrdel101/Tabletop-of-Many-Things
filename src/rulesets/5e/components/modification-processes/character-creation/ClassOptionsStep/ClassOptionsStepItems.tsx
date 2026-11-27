@@ -26,19 +26,33 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
 
   useEffect(() => {
     if (!process.itemPage || !primaryClass) return;
+
     if (process.itemPage === 'gear') {
-      const items = [...primaryClass.startingItems];
+      const source = primaryClass.name.toLowerCase();
+
+      const items = [
+        ...character.items.filter((item) => item.source !== source),
+        ...primaryClass.startingItems.map((item) => ({ ...item, source }))
+      ];
 
       primaryClass.startingItemChoices.forEach((choice, choiceIndex) => {
-        const selectedOptionIndex = process.selectedChoices[choiceIndex];
-        if (selectedOptionIndex === undefined) return;
+        const selectedChoice = process.selectedChoices[choiceIndex];
+        if (selectedChoice === undefined) return;
 
-        items.push(...resolveSelections(choice.options[selectedOptionIndex]));
+        items.push(
+          ...resolveSelections(selectedChoice.items).map((item) => ({
+            ...item,
+            source
+          }))
+        );
       });
 
       updateCharacter({ ...character, items });
     } else {
-      updateCharacter({ ...character, items: [] });
+      updateCharacter({
+        ...character,
+        items: character.items.filter((item) => item.source !== character.name.toLowerCase())
+      });
     }
   }, [process.itemPage, primaryClass, process.selectedChoices]);
 
@@ -126,7 +140,7 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
         rarity: null
       };
       const items = (await selectItem(search, customChoice.amount))
-        .map((i) => ({ itemId: i.id, qty: 1, data: { name: i.name, desc: '' } }));
+        .map((i) => ({ itemId: i.id, source: i.source, qty: 1, data: { name: i.name, desc: '' } }));
 
       if (items.length === 0) {
         setProcess((prev) => {

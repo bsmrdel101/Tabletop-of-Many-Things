@@ -13,6 +13,7 @@ type ProfDraft_dnd = {
 
 type ItemSelection_dnd = {
   itemId: number
+  source: string
   qty: number
   data: { name: string, description: string }
 };

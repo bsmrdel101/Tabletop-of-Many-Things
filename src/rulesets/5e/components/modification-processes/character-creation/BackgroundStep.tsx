@@ -19,7 +19,7 @@ export default function BackgroundStep({ character, updateCharacter, backgrounds
     });
     const newSkills = skills.filter((skill) => !updatedCharacterSkills.some((s) => s.name === skill.name));
 
-
+    
     
     updateCharacter({
       ...character,
