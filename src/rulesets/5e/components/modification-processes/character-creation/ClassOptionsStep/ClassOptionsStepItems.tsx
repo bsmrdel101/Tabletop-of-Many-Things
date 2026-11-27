@@ -1,4 +1,5 @@
 import Button from "@/components/library/Button";
+import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
 import { getClassById } from "@/rulesets/5e/services/classesService";
 import { SearchItems_5e } from "@/rulesets/5e/services/itemsService";
 import { selectItem } from "@/rulesets/dnd/dialogs/ItemSelectionDialog";
@@ -9,7 +10,7 @@ import { Fragment, useEffect, useState } from "react";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
 }
 
 
@@ -28,31 +29,20 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
     if (!process.itemPage || !primaryClass) return;
 
     if (process.itemPage === 'gear') {
-      const source = primaryClass.name.toLowerCase();
+      const selectedItems: ItemSelection_dnd[] = [];
+      const selectedChoices = process.selectedChoices as unknown as Record<number, SelectedItemChoice_dnd>;
 
-      const items = [
-        ...character.items.filter((item) => item.source !== source),
-        ...primaryClass.startingItems.map((item) => ({ ...item, source }))
-      ];
-
-      primaryClass.startingItemChoices.forEach((choice, choiceIndex) => {
-        const selectedChoice = process.selectedChoices[choiceIndex];
-        if (selectedChoice === undefined) return;
-
-        items.push(
-          ...resolveSelections(selectedChoice.items).map((item) => ({
-            ...item,
-            source
-          }))
-        );
+      Object.values(selectedChoices).forEach((choice) => {
+        selectedItems.push(...resolveSelections(choice.items));
       });
 
-      updateCharacter({ ...character, items });
+      updateCharacter((prev) =>
+        CharacterDraft5e.setClassStartingItems(prev, primaryClass, selectedItems)
+      );
     } else {
-      updateCharacter({
-        ...character,
-        items: character.items.filter((item) => item.source !== character.name.toLowerCase())
-      });
+      updateCharacter((prev) =>
+        CharacterDraft5e.removeClassStartingItems(prev, primaryClass)
+      );
     }
   }, [process.itemPage, primaryClass, process.selectedChoices]);
 

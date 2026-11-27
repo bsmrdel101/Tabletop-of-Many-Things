@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
   races: Race_5e[]
 }
 
@@ -12,23 +12,23 @@ interface Props {
 export default function RaceStep({ character, updateCharacter, races }: Props) {
   useEffect(() => {
     if (character.subrace?.id && character.subrace.raceId === character.race?.id) return;
-    updateCharacter({ ...character, subrace: null });
+    updateCharacter((prev) => ({ ...prev, subrace: null }));
   }, [character.race]);
 
-
+  
   return (
     <div className="races-step">
       <div style={{ display: 'flex' }}>
         <div className="races-step__race-options">
           {races.map((race) => {
             const isSelectedRace = character.race?.id === race.id;
-            
+
             return (
               <div key={race.id} className="races-step__race-option">
                 <Button
                   variants={['dark']}
                   style={isSelectedRace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                  onClick={() => updateCharacter({ ...character, race })}
+                  onClick={() => updateCharacter((prev) => ({ ...prev, race }))}
                 >
                   { race.name }
                 </Button>
@@ -45,7 +45,7 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
                           key={subrace.id}
                           variants={['dark', 'small']}
                           style={isSelectedSubrace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                          onClick={() => updateCharacter({ ...character, subrace })}
+                          onClick={() => updateCharacter((prev) => ({ ...prev, subrace }))}
                         >
                           { subrace.name }
                         </Button>

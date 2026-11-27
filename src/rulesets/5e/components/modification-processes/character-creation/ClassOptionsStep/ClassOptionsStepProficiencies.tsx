@@ -1,3 +1,4 @@
+import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
 import { getClassById } from "@/rulesets/5e/services/classesService";
 import ProfChoices from "@/rulesets/dnd/components/ProfChoices";
 import Proficiencies from "@/rulesets/dnd/components/stat-block/Proficiencies";
@@ -5,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
 }
 
 
@@ -54,28 +55,11 @@ export default function ClassOptionsStepProficiencies({ character, updateCharact
   };
 
   const handleProfChoice = (name: string, checked: boolean, type: string, source: string, parentChoice?: ProfChoice_dnd) => {
-    if (type === 'skills') {
-      const skills = checked ?
-        [...character.skills, { name, source }]
-        :
-        character.skills.filter((s) => !(s.name === name && s.source === source));
+    const resolvedType = type === 'group' ? resolveGroupType(name, parentChoice!) : undefined;
 
-      updateCharacter({ ...character, skills });
-      return;
-    }
-
-    const proficiencies: any = structuredClone(character.proficiencies) as ProfDraft_dnd;
-    const resolvedType = type === 'group' ? resolveGroupType(name, parentChoice!) : type;
-
-    if (checked) {
-      proficiencies[resolvedType].push({ name, source });
-    } else {
-      proficiencies[resolvedType] = proficiencies[resolvedType].filter((p: ProfSelectionDraft_dnd) =>
-        !(p.name === name && p.source === source)
-      );
-    }
-
-    updateCharacter({ ...character, proficiencies });
+    updateCharacter((prev) =>
+      CharacterDraft5e.setClassProficiency(prev, name, checked, type, source, resolvedType)
+    );
   };
 
 

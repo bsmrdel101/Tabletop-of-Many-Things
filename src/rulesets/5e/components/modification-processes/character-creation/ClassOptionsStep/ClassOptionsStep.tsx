@@ -3,7 +3,7 @@ import ClassOptionsStepProficiencies from "./ClassOptionsStepProficiencies";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
 }
 
 

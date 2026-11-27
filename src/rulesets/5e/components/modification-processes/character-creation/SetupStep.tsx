@@ -8,7 +8,7 @@ import { FormEvent, useState } from "react";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
 }
 
 
@@ -31,13 +31,13 @@ export default function SetupStep({ character, updateCharacter }: Props) {
         <Input
           label="Name"
           value={character.name}
-          onChange={(e) => updateCharacter({ ...character, name: e.target.value}) }
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, name: e.target.value }))}
         />
         <Input
           variants={['small']}
           label="Starting Lvl"
           value={character.lvl || ''}
-          onChange={(e) => updateCharacter({ ...character, lvl: Math.max(Number(e.target.value), 0)}) }
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, lvl: Math.max(Number(e.target.value), 0)}))}
           type="number"
         />
       </div>

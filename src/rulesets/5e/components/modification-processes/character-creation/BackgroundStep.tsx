@@ -1,61 +1,28 @@
 import Button from "@/components/library/Button";
+import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
 import Proficiencies from "@/rulesets/dnd/components/stat-block/Proficiencies";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
   backgrounds: Background_5e[]
 }
 
 
 export default function BackgroundStep({ character, updateCharacter, backgrounds }: Props) {
-  const handleUpdateCharacter = (background: Background_5e) => {
-    // TODO: Add Skill_dnd to character skills intead of ProfSelectionDraft_dnd
-    const source = background.name.toLowerCase();
-    const skills = background.skills.map((skill) => ({ name: skill.name, source }));
-    const updatedCharacterSkills = character.skills.map((skill) => {
-      if (!skills.some((s) => skill.name === s.name)) return skill;
-      return { ...skill, source };
-    });
-    const newSkills = skills.filter((skill) => !updatedCharacterSkills.some((s) => s.name === skill.name));
-
-    const proficiencies: ProfDraft_dnd = structuredClone(character.proficiencies);
-
-    background.proficiencies.forEach((backgroundProf) => {
-      (Object.keys(backgroundProf) as (keyof Prof_dnd)[]).forEach((type) => {
-        const existing = proficiencies[type];
-
-        backgroundProf[type].forEach((name) => {
-          if (!existing.some((p) => p.name === name && p.source === source)) {
-            existing.push({ name, source });
-          }
-        });
-      });
-    });
-    
-    updateCharacter({
-      ...character,
-      background,
-      skills: [...updatedCharacterSkills, ...newSkills],
-      items: background.startingItems,
-      proficiencies
-    });
-  };
-  
-
   return (
     <div className="backgrounds-step">
       <div style={{ display: 'flex' }}>
         <div className="backgrounds-step__background-options">
           {backgrounds.map((background) => {
             const isSelectedBackground = character.background?.id === background.id;
-            
+
             return (
               <div key={background.id} className="backgrounds-step__background-option">
                 <Button
                   variants={['dark']}
                   style={isSelectedBackground ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
-                  onClick={() => handleUpdateCharacter(background)}
+                  onClick={() => updateCharacter((prev) => CharacterDraft5e.setBackground(prev, background))}
                 >
                   { background.name }
                 </Button>

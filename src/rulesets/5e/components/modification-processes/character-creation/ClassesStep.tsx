@@ -1,5 +1,6 @@
 import Button from "@/components/library/Button";
 import Img from "@/components/library/Img";
+import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
 import Proficiencies from "@/rulesets/dnd/components/stat-block/Proficiencies";
 import { fullAbilityScoreName } from "@/rulesets/dnd/scripts/utils";
 import { characterCreationProcess5eAtom } from "@/scripts/atoms/state";
@@ -8,7 +9,7 @@ import { useMemo } from "react";
 
 interface Props {
   character: CharacterDraft_5e
-  updateCharacter: (value: CharacterDraft_5e) => void
+  updateCharacter: (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => void
   classes: Class_5e[]
 }
 
@@ -20,66 +21,20 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
 
   const onClickAddClassLevel = (selectedClass: Class_5e) => {
     if (!notFullyLeveled) return;
-
-    const source = selectedClass.name.toLowerCase();
-    const proficiencies: ProfDraft_dnd = structuredClone(character.proficiencies);
-    
-    (Object.keys(selectedClass.proficiencies) as (keyof Prof_dnd)[]).forEach((type) => {
-      selectedClass.proficiencies[type].forEach((name) => {
-        if (!proficiencies[type].some((p) => p.name === name && p.source === source)) {
-          proficiencies[type].push({ name, source });
-        }
-      });
-    });
-
-    if (!character.classes.some((c) => c.classId === selectedClass.id)) {
-      const newClass = {
-        classId: selectedClass.id,
-        name: selectedClass.name,
-        lvl: 1,
-        hitDice: selectedClass.hitDice,
-        subclass: null
-      } as PlayerClass_5e;
-
-      updateCharacter({ ...character, classes: [...character.classes, newClass], proficiencies });
-    } else {
-      const updatedClasses = character.classes.map((c) => {
-        if (c.classId !== selectedClass.id) return c;
-        return { ...c, lvl: c.lvl + 1 };
-      });
-
-      updateCharacter({ ...character, classes: updatedClasses, proficiencies });
-    }
+    updateCharacter((prev) => CharacterDraft5e.addClassLevel(prev, selectedClass));
   };
 
   const onClickRemoveClassLevel = (selectedClass: Class_5e) => {
     if (!character.classes.some((c) => c.classId === selectedClass.id)) return;
-
-    const updatedClasses = character.classes
-    .map((c) => {
-      if (c.classId !== selectedClass.id) return c;
-      return { ...c, lvl: c.lvl - 1 };
-    })
-    .filter((c) => c.lvl > 0);
     
-    const source = selectedClass.name.toLowerCase();
-    const proficiencies = {
-      weapons: character.proficiencies.weapons.filter((prof) => prof.source !== source),
-      armor: character.proficiencies.armor.filter((prof) => prof.source !== source),
-      tools: character.proficiencies.tools.filter((prof) => prof.source !== source),
-      instruments: character.proficiencies.instruments.filter((prof) => prof.source !== source),
-      vehicles: character.proficiencies.vehicles.filter((prof) => prof.source !== source)
-    };
-
     const isPrimaryClass = character.classes[0].classId === selectedClass.id;
-    const items = character.items.filter((item) => item.source !== source);
+    const isRemovingClass = character.classes[0].lvl === 1 && isPrimaryClass;
 
-    if (isPrimaryClass) {
+    if (isRemovingClass) {
       setProcess((prev) => ({ ...prev, selectedChoices: {} }));
     }
 
-    const skills = character.skills.filter((skill) => skill.source !== source);
-    updateCharacter({ ...character, classes: updatedClasses, skills, proficiencies, items });
+    updateCharacter((prev) => CharacterDraft5e.removeClassLevel(prev, selectedClass));
   };
 
 
