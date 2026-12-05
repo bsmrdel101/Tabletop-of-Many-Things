@@ -6,7 +6,7 @@
 
   &__row {
     padding: 0.2rem 0.25rem;
-    background-color: var(--blue-dark-3);
+    background-color: var(--blue-400);
     font-size: var(--font-sm);
 
     &:first-child {
@@ -20,7 +20,7 @@
     }
 
     &:nth-child(even) {
-      background-color: var(--blue-dark-2);
+      background-color: var(--blue-300);
     }
   }
 }

@@ -29,7 +29,7 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
               <div key={race.id} className="races-step__race-option">
                 <Button
                   variants={['dark']}
-                  style={isSelectedRace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
+                  style={isSelectedRace ? { backgroundColor: 'var(--purple-400)' } : {}}
                   onClick={() => updateCharacter((prev) => ({ ...prev, race }))}
                 >
                   { race.name }
@@ -46,7 +46,7 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
                         <Button
                           key={subrace.id}
                           variants={['dark', 'small']}
-                          style={isSelectedSubrace ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
+                          style={isSelectedSubrace ? { backgroundColor: 'var(--purple-400)' } : {}}
                           onClick={() => updateCharacter((prev) => ({ ...prev, subrace }))}
                         >
                           { subrace.name }

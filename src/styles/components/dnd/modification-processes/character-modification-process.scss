@@ -75,7 +75,7 @@
 
     &__class {
       margin-bottom: 1rem;
-      background-color: var(--bg-1);
+      background-color: var(--bg-200);
       padding: 0.5rem;
       border-radius: 0.3rem;
 
@@ -99,7 +99,7 @@
     &__starting-item-desc {
       display: block;
       white-space: pre-wrap;
-      background: var(--bg-1);
+      background: var(--bg-200);
       padding: 0.3rem;
       border-radius: 0.2rem;
       margin: 0.25rem 0 0.8rem;
@@ -174,7 +174,7 @@
     }
 
     &--active-btn {
-      background-color: var(--purple-dark-3);
+      background-color: var(--purple-400);
     }
   }
 }

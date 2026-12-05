@@ -10,7 +10,7 @@
     z-index: 10;
     top: 0;
     left: 0;
-    background-color: var(--white-0);
+    background-color: var(--white-100);
     color: black;
     padding: 0 0.2rem;
   }
@@ -18,10 +18,10 @@
 
 .error {
   position: relative;
-  background-color: var(--black-0);
+  background-color: var(--black-100);
   padding: 1rem;
   border-radius: 1rem;
-  color: var(--red-5);
+  color: var(--red-600);
   font-weight: bold;
   margin-bottom: 0.3rem;
 }

@@ -1,5 +1,5 @@
 .modification-process {
-  background-color: var(--bg-0);
+  background-color: var(--bg-100);
   border: 1px solid black;
   border-radius: 0.3rem;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
@@ -23,14 +23,14 @@
     flex-direction: column;
     gap: 0.2rem;
     padding-right: 0.2rem;
-    border-right: 0.3rem solid var(--purple-dark-1);
+    border-right: 0.3rem solid var(--purple-200);
 
     &-btn {
       width: 100%;
-      background-color: var(--purple-dark-0);
+      background-color: var(--purple-100);
 
       &--active {
-        background-color: var(--purple-dark-3);
+        background-color: var(--purple-400);
       }
     }
   }
@@ -41,12 +41,12 @@
     gap: 0.2rem;
     margin-bottom: 0.3rem;
     padding-bottom: 0.5rem;
-    border-bottom: 0.3rem solid var(--purple-dark-1);
+    border-bottom: 0.3rem solid var(--purple-200);
     overflow-y: auto;
   }
 
   &__content {
-    color: var(--white-0);
+    color: var(--white-100);
     padding: 0.5rem;
     min-width: 30rem;
     text-align: center;

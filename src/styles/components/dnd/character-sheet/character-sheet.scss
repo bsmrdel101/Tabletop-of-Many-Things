@@ -1,5 +1,5 @@
 .character-sheet {
-  background-color: var(--blue-dark-0);
+  background-color: var(--blue-100);
   height: 100%;
   overflow-y: auto;
   position: relative;
@@ -19,17 +19,17 @@
 .character-navbar {
   display: flex;
   gap: 0.1rem;
-  background-color: var(--blue-dark-2);
+  background-color: var(--blue-300);
 
   &__tab {
     padding: 0.2rem 0.3rem;
-    background-color: var(--blue-dark-0);
+    background-color: var(--blue-100);
     border-radius: 0;
     border-top-left-radius: 0.3rem;
     border-top-right-radius: 0.3rem;
 
     &--selected {
-      border-bottom: 2px solid var(--blue-light-0);
+      border-bottom: 2px solid var(--blue-700);
     }
   }
 }
@@ -76,7 +76,7 @@
     }
 
     &__inspiration {
-      color: var(--pink-0);
+      color: var(--pink-100);
     }
 
     &__rest-buttons {

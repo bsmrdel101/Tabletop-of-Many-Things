@@ -13,7 +13,7 @@ export const ask = (msg: string): Promise<boolean> => {
 
     const modal = document.createElement('div');
     modal.style.cssText = `
-      background: var(--purple-dark-1);
+      background: var(--purple-200);
       color: white;
       padding: 20px;
       border-radius: 8px;

@@ -11,13 +11,13 @@
       appearance: none;
       width: 0.75rem;
       height: 0.75rem;
-      background-color: var(--grey-2);
-      border: 1px solid var(--grey-0);
+      background-color: var(--grey-300);
+      border: 1px solid var(--grey-100);
       border-radius: 2px;
     }
 
     &:disabled:checked {
-      background-color: var(--grey-0);
+      background-color: var(--grey-100);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
       background-size: contain;
     }

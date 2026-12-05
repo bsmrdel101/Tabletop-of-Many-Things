@@ -1,8 +1,8 @@
 .navbar {
   display: flex;
   padding: 0.4rem;
-  background-color: var(--bg-0);
-  border-bottom: 2px solid var(--magenta-2);
+  background-color: var(--bg-100);
+  border-bottom: 2px solid var(--magenta-300);
   gap: 2rem;
   margin-bottom: 1rem;
 
@@ -44,8 +44,8 @@
     font-size: var(--font-lg);
 
     &--active {
-      color: var(--pink-1);
-      border-bottom: 1px solid var(--pink-1);
+      color: var(--pink-200);
+      border-bottom: 1px solid var(--pink-200);
       
       &:hover {
         text-decoration: none;
@@ -67,7 +67,7 @@
     position: absolute;
     top: 3.1rem;
     right: 0;
-    background-color: var(--bg-1);
+    background-color: var(--bg-200);
     padding: 0.5rem;
     border-radius: 0.5rem;
     display: flex;

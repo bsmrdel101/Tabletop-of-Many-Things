@@ -62,10 +62,10 @@
     width: calc(var(--progress-bar-width) - 40px);
     height: calc(var(--progress-bar-height) - 40px);
     border-radius: 50%;
-    background-color: var(--blue-dark-0);
+    background-color: var(--blue-100);
 
     &--middle {
-      background-color: var(--blue-dark-2);
+      background-color: var(--blue-300);
       border-radius: 0.5rem;
     }
   }
@@ -74,14 +74,14 @@
     position: relative;
     text-align: center;
     cursor: pointer;
-    background-color: var(--blue-dark-2);
+    background-color: var(--blue-300);
     border-radius: 0.5rem;
   }
 
   &__hp {
     font-size: var(--font-md);
     margin: 0;
-    background-color: var(--brown-1);
+    background-color: var(--brown-100);
     padding: 0.5rem;
     border-radius: 1rem;
   }

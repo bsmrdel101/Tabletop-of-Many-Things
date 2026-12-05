@@ -53,7 +53,7 @@ export default function SetupStep({ character, updateCharacter }: Props) {
       <div className="setup-step__join-game">
         {game ?
           <>
-            <p style={{ color: 'var(--green-1)' }}><strong>{ game.name }</strong></p>
+            <p style={{ color: 'var(--green-300)' }}><strong>{ game.name }</strong></p>
             <Button variants={['thin']} onClick={() => setGame(null)}>Leave Game</Button>
           </>
           :
@@ -76,7 +76,7 @@ export default function SetupStep({ character, updateCharacter }: Props) {
       {game &&
         <p><em style={{ fontSize: 'var(--font-sm)' }}>Settings are synchronized with { game.name }</em></p>
       }
-      <div style={game ? { color: 'var(--grey-light-0)' } : {}}>
+      <div style={game ? { color: 'var(--grey-500)' } : {}}>
         <Checkbox
           label="Use XP"
           disabled={!!game}

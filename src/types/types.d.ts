@@ -33,6 +33,7 @@ type User = {
   displayName: string
   email: string
   img: string | null
+  accessLevel: number
   settings: ClientSettings
 };
 

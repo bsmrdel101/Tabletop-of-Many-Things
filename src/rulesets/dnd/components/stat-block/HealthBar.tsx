@@ -67,7 +67,7 @@ export default function HealthBar({ character }: Props) {
         barValueRef.current.innerHTML = (`
           <span>${Math.round(currentHp.current)}</span>
           /
-          <span style="${isBelowMaxHp ? "color: var(--red-4);" : ""}">
+          <span style="${isBelowMaxHp ? "color: var(--red-500);" : ""}">
             ${Math.round(currentMaxHp.current)}
           </span>
         `);

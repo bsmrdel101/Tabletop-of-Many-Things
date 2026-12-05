@@ -2,8 +2,8 @@
   padding: 0.5rem;
   border: none;
   border-radius: 0.3rem;
-  background-color: var(--purple-dark-2);
-  color: var(--white-0);
+  background-color: var(--purple-300);
+  color: var(--white-100);
   width: fit-content;
   box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
   cursor: pointer;
@@ -12,7 +12,7 @@
   height: fit-content;
 
   &:hover {
-    text-shadow: var(--pink-1) 1px 0 10px;
+    text-shadow: var(--pink-200) 1px 0 10px;
   }
 
   &:disabled {
@@ -20,22 +20,22 @@
   }
 
   &--secondary {
-    background-color: var(--purple-dark-4);
+    background-color: var(--purple-500);
     box-shadow: none;
   }
 
   &--secondary-blue {
-    background-color: var(--blue-dark-2);
+    background-color: var(--blue-300);
     box-shadow: none;
   }
 
   &--border {
     background-color: transparent;
-    border: 2px solid var(--purple-dark-2);
+    border: 2px solid var(--purple-300);
   }
 
   &--dark {
-    background-color: var(--purple-dark-0);
+    background-color: var(--purple-100);
   }
 
   &--link {
@@ -43,7 +43,7 @@
     display: flex;
     
     a {
-      color: var(--white-0);
+      color: var(--white-100);
       padding: 0.5rem;
       
       &:hover {
@@ -59,10 +59,10 @@
   }
 
   &--danger {
-    background-color: var(--red-2);
+    background-color: var(--red-300);
 
     &:hover {
-      color: var(--red-5);
+      color: var(--red-600);
       background-color: transparent;
       box-shadow: none;
       border-color: transparent;
@@ -71,10 +71,10 @@
   }
 
   &--success {
-    background-color: var(--green-1);
+    background-color: var(--green-300);
 
     &:hover {
-      color: var(--green-1);
+      color: var(--green-300);
       background-color: transparent;
       box-shadow: none;
       border-color: transparent;
@@ -129,12 +129,12 @@
   }
 
   &--pink {
-    background-color: var(--pink-0);
-    color: var(--purple-dark-2);
+    background-color: var(--pink-100);
+    color: var(--purple-300);
   }
 
   &--blue {
-    background-color: var(--blue-dark-1);
+    background-color: var(--blue-200);
   }
 
   &--flat {
@@ -149,11 +149,11 @@
     background-color: transparent;
     box-shadow: none;
     padding: 0;
-    color: var(--white-0);
+    color: var(--white-100);
 
     &:hover {
       text-shadow: none;
-      color: var(--red-5);
+      color: var(--red-600);
     }
   }
 
@@ -164,15 +164,15 @@
   &--plain {
     background-color: buttonface;
     box-shadow: none;
-    color: var(--black-0);
+    color: var(--black-100);
   }
 
   &--save {
-    background-color: var(--green-light-1);
+    background-color: var(--green-500);
     color: white;
 
     &:hover {
-      color: var(--green-light-3);
+      color: var(--green-700);
       background-color: transparent;
       box-shadow: none;
       border-color: transparent;

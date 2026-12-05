@@ -186,7 +186,7 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
                   return (
                     <Button
                       key={optionIndex}
-                      style={isSelected ? { background: 'var(--bg-2)' } : {}}
+                      style={isSelected ? { background: 'var(--bg-300)' } : {}}
                       variants={['small']}
                       onClick={() => onClickSelectOption(choice, optionIndex, i)}
                     >

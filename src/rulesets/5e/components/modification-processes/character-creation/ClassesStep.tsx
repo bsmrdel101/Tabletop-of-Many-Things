@@ -42,7 +42,7 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
     <div className="classes-step">
       <h2>Classes</h2>
       {totalLvl > character.lvl &&
-        <h2 style={{ color: 'var(--red-4)' }}>Character should be lvl { character.lvl }</h2>
+        <h2 style={{ color: 'var(--red-500)' }}>Character should be lvl { character.lvl }</h2>
       }
 
       <div style={{ display: 'flex' }}>
@@ -54,7 +54,7 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
             return (
               <div key={c.id} className="classes-step__class-option">
                 <Button
-                  style={process.focusedClass?.id === c.id ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
+                  style={process.focusedClass?.id === c.id ? { backgroundColor: 'var(--purple-400)' } : {}}
                   variants={['dark']}
                   onClick={() => setProcess((prev) => ({ ...prev, focusedClass: c }))}
                 >

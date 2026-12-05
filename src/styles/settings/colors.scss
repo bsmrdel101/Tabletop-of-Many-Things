@@ -1,58 +1,80 @@
 :root {
-  --bg-0: var(--blue-dark-0);
-  --bg-1: var(--blue-dark-2);
-  --bg-2: var(--purple-1);
-  --bg-3: var(--pink-1);
+  /* Colors */
+  --white-100: rgb(242, 242, 242);
+  --black-100: rgb(15, 15, 15);
+
+  --grey-100: #575252;
+  --grey-200: #615b5b;
+  --grey-300: #726c6c;
+  --grey-400: #827d7d;
+  --grey-500: #D0D0D0;
+
+  --blue-100: #1F2544;
+  --blue-200: #262d55;
+  --blue-300: #474F7A;
+  --blue-400: #596192;
+  --blue-500: #2e4cb6;
+  --blue-600: rgb(30, 30, 177);
+  --blue-700: #396d78;
+  --blue-800: #448794;
+  --blue-900: #4e9cac;
+  --blue-1000: #5dbacc;
+
+  --purple-100: #372945;
+  --purple-200: #443553;
+  --purple-300: #513c66;
+  --purple-400: #573f6e;
+  --purple-500: #705988;
+  --purple-600: #765e90;
+  --purple-700: #81689D;
+  --purple-clear-100: rgba(123, 65, 151, 0.206);
+
+  --magenta-100: #5D0D91;
+  --magenta-200: #892CC5;
+  --magenta-300: #9960A4;
+
+  --pink-100: #f3acd6;
+  --pink-200: #FFD0EC;
+
+  --red-100: rgb(147, 17, 17);
+  --red-200: rgb(159, 18, 18);
+  --red-300: rgb(202, 39, 39);
+  --red-400: rgb(227, 46, 46);
+  --red-500: rgb(241, 48, 48);
+  --red-600: rgb(254, 65, 65);
+
+  --orange-100: #B06117;
+  --orange-200: #f27746;
+
+  --lime-100: #6F7C13;
+  --lime-200: #63A319;
+
+  --green-100: #1B8834;
+  --green-200: #499255;
+  --green-300: #53A961;
+  --green-400: #86B58C;
+  --green-500: #72AD78;
+  --green-600: #53A961;
+  --green-700: #499255;
+
+  --brown-100: #8B5A2B;
   
+  --opac-100: rgba(0, 0, 0, 0.5);
+  --opac-200: rgba(0, 0, 0, 0.35);
+
+  /* Theme */
+  --bg-100: var(--blue-100);
+  --bg-200: var(--blue-300);
+  --bg-300: var(--purple-700);
+  --bg-400: var(--pink-200);
+
   --overlay-bg: rgba(0, 0, 0, 0.5);
 
-  --temp-hp: var(--blue-0);
-  --healing: var(--green-light-0);
-  --restore: var(--lime-1);
-  --dmg: var(--red-2);
-  --dmg-ability: var(--orange-dark-0);
-  --severe-dmg: var(--red-1);
-
-  --white-0: rgb(242, 242, 242);
-  --black-0: rgb(15, 15, 15);
-  --grey-0: #575252;
-  --grey-1: #615b5b;
-  --grey-2: #726c6c;
-  --grey-light-0: #D0D0D0;
-  --blue-dark-0: #1F2544;
-  --blue-dark-1: #262d55;
-  --blue-dark-2: #474F7A;
-  --blue-dark-3: #596192;
-  --blue-0: #2e4cb6;
-  --blue-1: rgb(30, 30, 177);
-  --blue-light-0: #396d78;
-  --blue-light-1: #448794;
-  --blue-light-2: #4e9cac;
-  --blue-light-3: #5dbacc;
-  --purple-dark-0: #372945;
-  --purple-dark-1: #443553;
-  --purple-dark-2: #513c66;
-  --purple-dark-3: #573f6e;
-  --purple-dark-4: #705988;
-  --purple-0: #765e90;
-  --purple-1: #81689D;
-  --purple-clear-0: rgba(123, 65, 151, 0.206);
-  --magenta-0: #5D0D91;
-  --magenta-1: #892CC5;
-  --magenta-2: #9960A4;
-  --pink-0: #f3acd6;
-  --pink-1: #FFD0EC;
-  --red-0: rgb(147, 17, 17);
-  --red-1: rgb(159, 18, 18);
-  --red-2: rgb(202, 39, 39);
-  --red-3: rgb(227, 46, 46);
-  --red-4: rgb(241, 48, 48);
-  --red-5: rgb(254, 65, 65);
-  --orange-dark-0: #B06117;
-  --orange-0: #f27746;
-  --lime-0: #6F7C13;
-  --lime-1: #63A319;
-  --green-dark-0: #1B8834;
-  --green-0: #499255;
-  --green-1: #53A961;
+  /* Components */
+  --temp-hp: var(--blue-500);
+  --healing: var(--green-400);
+  --restore: var(--lime-200);
+  --dmg: var(--red-300);
+  --dmg-ability: var(--orange-100);
+  --severe-dmg: var(--red-200);
 }

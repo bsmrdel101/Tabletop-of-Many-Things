@@ -23,7 +23,7 @@ export default function BackgroundStep({ character, updateCharacter, backgrounds
               <div key={background.id} className="backgrounds-step__background-option">
                 <Button
                   variants={['dark']}
-                  style={isSelectedBackground ? { backgroundColor: 'var(--purple-dark-3)' } : {}}
+                  style={isSelectedBackground ? { backgroundColor: 'var(--purple-400)' } : {}}
                   onClick={() => updateCharacter((prev) => CharacterDraft5e.setBackground(prev, background))}
                 >
                   { background.name }

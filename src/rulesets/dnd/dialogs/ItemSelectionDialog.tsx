@@ -69,7 +69,7 @@ function ItemSelectionDialog({ search, amount, onClose }: Props) {
               return (
                 <tr
                   key={item.id}
-                  style={selectedItems.includes(item) ? { color: 'var(--blue-light-3)', cursor: 'pointer' } : { cursor: 'pointer' }}
+                  style={selectedItems.includes(item) ? { color: 'var(--blue-1000)', cursor: 'pointer' } : { cursor: 'pointer' }}
                   onClick={() => onClickSelectItem(item)}
                 >
                   <td>{ item.name }</td>

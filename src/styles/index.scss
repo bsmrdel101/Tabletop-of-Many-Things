@@ -17,11 +17,11 @@
   }
   
   &::-webkit-scrollbar-track {
-    background-color: var(--purple-dark-0);
+    background-color: var(--purple-100);
   }
   
   &::-webkit-scrollbar-thumb {
-    background-color: var(--purple-dark-2);
+    background-color: var(--purple-300);
     border-radius: 1rem;
   }
 }
@@ -40,7 +40,7 @@ html,
 
 body {
   margin: 0;
-  color: var(--white-0);
+  color: var(--white-100);
   background: url('/images/bg.jpg') no-repeat;
   background-size: cover;
   width: 100vw;
@@ -55,7 +55,7 @@ h1, h2, h3, h4, h5, h6 {
 
 h1 {
   font-size: var(--font-title);
-  text-shadow: 2px 3px 5px var(--black-0);
+  text-shadow: 2px 3px 5px var(--black-100);
   font-family: Metamorphous, Avenir, Helvetica, Arial, sans-serif;
   margin-top: 2rem;
 

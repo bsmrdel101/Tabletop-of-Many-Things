@@ -21,9 +21,9 @@ export const formatCostDnd = (cost: Cost_dnd | null): string => {
 };
 
 export const getHealthColor = (hp: number, maxHp: number) => {
-  const healthyColor = 'var(--green-light-2)';
-  const woundedColor = 'var(--orange-0)';
-  const criticalColor = 'var(--red-4)';
+  const healthyColor = 'var(--green-600)';
+  const woundedColor = 'var(--orange-200)';
+  const criticalColor = 'var(--red-500)';
   let color = healthyColor;
   
   if (hp <= maxHp * 0.5) {
