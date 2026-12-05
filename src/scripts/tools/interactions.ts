@@ -4,7 +4,7 @@ export const ask = (msg: string): Promise<boolean> => {
     overlay.style.cssText = `
       position: fixed;
       inset: 0;
-      background: var(--overlay-bg);
+      background: var(--overlay);
       display: flex;
       align-items: center;
       justify-content: center;

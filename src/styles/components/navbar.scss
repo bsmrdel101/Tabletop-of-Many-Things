@@ -1,7 +1,7 @@
 .navbar {
   display: flex;
   padding: 0.4rem;
-  background-color: var(--bg-100);
+  background-color: var(--background);
   border-bottom: 2px solid var(--magenta-300);
   gap: 2rem;
   margin-bottom: 1rem;
@@ -67,7 +67,7 @@
     position: absolute;
     top: 3.1rem;
     right: 0;
-    background-color: var(--bg-200);
+    background-color: var(--surface);
     padding: 0.5rem;
     border-radius: 0.5rem;
     display: flex;

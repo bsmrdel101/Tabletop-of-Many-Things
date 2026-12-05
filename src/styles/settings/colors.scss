@@ -1,7 +1,7 @@
 :root {
   /* Colors */
-  --white-100: rgb(242, 242, 242);
-  --black-100: rgb(15, 15, 15);
+  --white-100: #f2f2f2;
+  --black-100: #0f0f0f;
 
   --grey-100: #575252;
   --grey-200: #615b5b;
@@ -14,7 +14,7 @@
   --blue-300: #474F7A;
   --blue-400: #596192;
   --blue-500: #2e4cb6;
-  --blue-600: rgb(30, 30, 177);
+  --blue-600: #1e1eb1;
   --blue-700: #396d78;
   --blue-800: #448794;
   --blue-900: #4e9cac;
@@ -36,12 +36,12 @@
   --pink-100: #f3acd6;
   --pink-200: #FFD0EC;
 
-  --red-100: rgb(147, 17, 17);
-  --red-200: rgb(159, 18, 18);
-  --red-300: rgb(202, 39, 39);
-  --red-400: rgb(227, 46, 46);
-  --red-500: rgb(241, 48, 48);
-  --red-600: rgb(254, 65, 65);
+  --red-100: #931111;
+  --red-200: #9f1212;
+  --red-300: #ca2727;
+  --red-400: #e32e2e;
+  --red-500: #f13030;
+  --red-600: #fe4141;
 
   --orange-100: #B06117;
   --orange-200: #f27746;
@@ -63,12 +63,12 @@
   --opac-200: rgba(0, 0, 0, 0.35);
 
   /* Theme */
-  --bg-100: var(--blue-100);
-  --bg-200: var(--blue-300);
-  --bg-300: var(--purple-700);
-  --bg-400: var(--pink-200);
-
-  --overlay-bg: rgba(0, 0, 0, 0.5);
+  --background: var(--blue-100);
+  --surface: var(--blue-300);
+  --surface-secondary: var(--purple-100);
+  --selected: var(--purple-700);
+  --accent: var(--pink-200);
+  --overlay: rgba(0, 0, 0, 0.5);
 
   /* Components */
   --temp-hp: var(--blue-500);

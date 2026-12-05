@@ -75,7 +75,7 @@
 
     &__class {
       margin-bottom: 1rem;
-      background-color: var(--bg-200);
+      background-color: var(--surface);
       padding: 0.5rem;
       border-radius: 0.3rem;
 
@@ -99,7 +99,7 @@
     &__starting-item-desc {
       display: block;
       white-space: pre-wrap;
-      background: var(--bg-200);
+      background: var(--surface);
       padding: 0.3rem;
       border-radius: 0.2rem;
       margin: 0.25rem 0 0.8rem;
