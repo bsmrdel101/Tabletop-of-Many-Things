@@ -59,6 +59,7 @@ type GameSettings = {
     ignoreCoinWeight: boolean
     usingXp: boolean
     trackNormalArrows: boolean
+    manualAbilityEntry: boolean
   }
 };
 

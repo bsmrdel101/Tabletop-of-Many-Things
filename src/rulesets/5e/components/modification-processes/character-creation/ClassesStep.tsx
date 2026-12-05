@@ -40,6 +40,7 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
 
   return (
     <div className="classes-step">
+      <h2>Classes</h2>
       {totalLvl > character.lvl &&
         <h2 style={{ color: 'var(--red-4)' }}>Character should be lvl { character.lvl }</h2>
       }

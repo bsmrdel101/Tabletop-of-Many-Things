@@ -18,6 +18,8 @@ export default function RaceStep({ character, updateCharacter, races }: Props) {
   
   return (
     <div className="races-step">
+      <h2>Races</h2>
+
       <div style={{ display: 'flex' }}>
         <div className="races-step__race-options">
           {races.map((race) => {

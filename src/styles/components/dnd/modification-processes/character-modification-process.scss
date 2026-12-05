@@ -163,4 +163,18 @@
       }
     }
   }
+
+  .ability-scores-step {
+    width: 100%;
+
+    &__top-buttons {
+      display: flex;
+      gap: 0.3rem;
+      justify-content: center;
+    }
+
+    &--active-btn {
+      background-color: var(--purple-dark-3);
+    }
+  }
 }
