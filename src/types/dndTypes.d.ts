@@ -250,7 +250,6 @@ type AbilityScore_dnd = {
   id: number
   name: string
   value: number
-  mod: number
   prof: boolean
 };
 

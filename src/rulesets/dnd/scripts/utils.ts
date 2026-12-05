@@ -1,6 +1,4 @@
 import { numPrefix } from "@/scripts/tools/utils";
-import { getCharacterById } from "../services/charactersService";
-import { emitServerEvent } from "@/scripts/config/socket-io";
 
 
 export const formatCharacterCardClasses = (classes: { name: string, lvl: number, subclass: string | null }[]): string => {
@@ -56,4 +54,27 @@ export const fullAbilityScoreName = (name: string): string => {
     default:
       return name;
   }
+};
+
+export const shortAbilityScoreName = (name: string): string => {
+  switch (name) {
+    case 'Strength':
+      return 'str';
+    case 'Dexterity':
+      return 'dex';
+    case 'Constitution':
+      return 'con';
+    case 'Intelligence':
+      return 'int';
+    case 'Wisdom':
+      return 'wis';
+    case 'Charisma':
+      return 'char';
+    default:
+      return name;
+  }
+};
+
+export const getAbilityScoreMod = (abilityValue: number): number => {
+  return Math.floor((abilityValue - 10) / 2);
 };

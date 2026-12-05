@@ -2,6 +2,10 @@ interface CharacterCreationProcess_5e {
   focusedClass: Class_5e | null
   itemPage: 'gear' | 'gold' | null
   selectedChoices: Dispatch<SetStateAction<Record<number, SelectedItemChoice_dnd>>>
+  abilityScoreMethod: 'point-buy' | 'standard-array' | 'manual' | null
+  pointBuy: { points: number, abilities: AbilityScore_dnd[] }
+  standardArray: { options: number[], abilities: AbilityScore_dnd[] }
+  manual: { abilities: AbilityScore_dnd[] }
 }
 
 type CharacterDraft_5e = {

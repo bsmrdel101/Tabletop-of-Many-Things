@@ -6,6 +6,7 @@ export interface ModificationStep {
   name: string
   content: ReactNode
   changesRequired: boolean
+  title?: string
   disabled?: boolean
   hidden?: boolean
 }
@@ -19,7 +20,7 @@ interface Props {
 
 
 export default function ModificationProcess({ open, onClose, steps, className }: Props) {
-  const [selectedStep, setSelectedStep] = useState<number>(0);
+  const [selectedStep, setSelectedStep] = useState(0);
 
   const onClickFinish = async () => {
     const step = steps.find((s) => s.changesRequired);
@@ -79,6 +80,10 @@ export default function ModificationProcess({ open, onClose, steps, className }:
         </div>
 
         <div className={`modification-process__content${className ? ` ${className}` : ''}`}>
+          {steps[selectedStep].title &&
+            <h3 className="modification-process__header">{ steps[selectedStep].title}</h3>
+          }
+
           { steps[selectedStep].content }
         </div>
       </dialog>

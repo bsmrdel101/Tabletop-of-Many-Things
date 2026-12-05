@@ -1,6 +1,7 @@
 import AbilityScore from "@/rulesets/dnd/components/stat-block/AbilityScore";
 import { rollCheck } from "../../scripts/gameplayMechanics";
 import { memo } from "react";
+import { getAbilityScoreMod } from "../../scripts/utils";
 
 interface Props {
   abilityScores: AbilityScore_dnd[]
@@ -9,7 +10,7 @@ interface Props {
 
 function AbilityScores({ abilityScores }: Props) {
   const handleRollCheck = (abilityScore: AbilityScore_dnd) => {
-    rollCheck(abilityScore.mod);
+    rollCheck(getAbilityScoreMod(abilityScore.value));
   };
 
 

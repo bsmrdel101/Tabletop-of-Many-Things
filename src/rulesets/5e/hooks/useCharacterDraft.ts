@@ -9,12 +9,12 @@ const createEmptyCharacter = (): CharacterDraft_5e => ({
   xp: 0,
   maxHp: 0,
   abilityScores: [
-    { name: 'Strength', value: 10, mod: 0, prof: false } as AbilityScore_dnd,
-    { name: 'Dexterity', value: 10, mod: 0, prof: false } as AbilityScore_dnd,
-    { name: 'Constitution', value: 10, mod: 0, prof: false } as AbilityScore_dnd,
-    { name: 'Intelligence', value: 10, mod: 0, prof: false } as AbilityScore_dnd,
-    { name: 'Wisdom', value: 10, mod: 0, prof: false } as AbilityScore_dnd,
-    { name: 'Charisma', value: 10, mod: 0, prof: false } as AbilityScore_dnd
+    { name: 'Strength', value: 8, prof: false } as AbilityScore_dnd,
+    { name: 'Dexterity', value: 8, prof: false } as AbilityScore_dnd,
+    { name: 'Constitution', value: 8, prof: false } as AbilityScore_dnd,
+    { name: 'Intelligence', value: 8, prof: false } as AbilityScore_dnd,
+    { name: 'Wisdom', value: 8, prof: false } as AbilityScore_dnd,
+    { name: 'Charisma', value: 8, prof: false } as AbilityScore_dnd
   ],
   race: null,
   subrace: null,

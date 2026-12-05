@@ -52,10 +52,17 @@
     text-align: center;
     display: flex;
     justify-content: center;
+    flex-direction: column;
     overflow-y: auto;
 
     h2 {
       font-size: var(--font-md);
     }
+  }
+
+  &__header {
+    border-bottom: 2px solid var(--purple-500);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
   }
 }

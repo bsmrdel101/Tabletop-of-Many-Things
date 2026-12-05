@@ -1,7 +1,7 @@
 .ability-score {
   background-color: var(--blue-300);
-  width: 4rem;
-  border-radius: 0.8rem;
+  width: 4.5rem;
+  border-radius: 0.6rem;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -13,6 +13,8 @@
 
   &__name {
     font-weight: bold;
+    font-size: var(--font-xxxsm);
+    letter-spacing: -0.2px;
   }
 
   &__value {
@@ -30,6 +32,16 @@
   &:hover {
     .ability-score__value {
       border-color: var(--pink-200);
+    }
+  }
+
+  &--no-hover {
+    cursor: default;
+
+    &:hover {
+      .ability-score__value {
+        border-color: transparent;
+      }
     }
   }
 }

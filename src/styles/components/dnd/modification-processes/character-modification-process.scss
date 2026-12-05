@@ -42,7 +42,8 @@
     &__class-select-btn {
       position: absolute;
       bottom: 0.5rem;
-      width: 3rem !important;
+      width: 5rem !important;
+      white-space: pre;
     }
 
     &__lvl-container {
@@ -171,10 +172,46 @@
       display: flex;
       gap: 0.3rem;
       justify-content: center;
+      margin-bottom: 1rem;
     }
 
     &--active-btn {
       background-color: var(--purple-400);
+    }
+  }
+
+  .ability-scores-step-point-buy {
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    &__row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    &__input {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      width: 4rem;
+
+      button {
+        padding: 0;
+        width: 1rem;
+        font-size: var(--font-md);
+        font-weight: bold;
+      }
+    }
+
+    &__bonus {
+      position: absolute;
+      left: 5.5rem;
+      top: 1.5rem;
+      white-space: pre;
     }
   }
 }

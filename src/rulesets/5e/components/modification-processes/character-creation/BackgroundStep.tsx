@@ -12,8 +12,6 @@ interface Props {
 export default function BackgroundStep({ character, updateCharacter, backgrounds }: Props) {
   return (
     <div className="backgrounds-step">
-      <h2>Backgrounds</h2>
-
       <div style={{ display: 'flex' }}>
         <div className="backgrounds-step__background-options">
           {backgrounds.map((background) => {

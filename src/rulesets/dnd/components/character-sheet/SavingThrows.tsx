@@ -2,6 +2,7 @@ import { rollCheck } from "../../scripts/gameplayMechanics";
 import { memo } from "react";
 import SavingThrow from "../stat-block/SavingThrow";
 import { profFromLvl } from "../../scripts/gameSystemsInfo";
+import { getAbilityScoreMod } from "../../scripts/utils";
 
 interface Props {
   abilityScores: AbilityScore_dnd[]
@@ -11,7 +12,7 @@ interface Props {
 
 function SavingThrows({ abilityScores, lvl }: Props) {
   const handleRollCheck = (abilityScore: AbilityScore_dnd) => {
-    rollCheck(abilityScore.mod);
+    rollCheck(getAbilityScoreMod(abilityScore.value));
   };
 
 
