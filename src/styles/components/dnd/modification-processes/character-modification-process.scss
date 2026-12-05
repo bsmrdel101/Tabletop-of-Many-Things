@@ -181,23 +181,32 @@
   }
 
   .ability-scores-step-point-buy {
-    &__list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    &__table {
+      th,
+      td {
+        text-align: center;
+        vertical-align: middle;
+      }
 
-    &__row {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
+      th:first-child {
+        width: 7rem;
+      }
+
+      th:nth-child(2) {
+        width: 1%;
+        white-space: nowrap;
+      }
+
+      th:last-child {
+        width: 10rem;
+      }
     }
 
     &__input {
       display: flex;
+      justify-content: center;
       gap: 0.3rem;
       align-items: center;
-      width: 4rem;
 
       button {
         padding: 0;
@@ -208,10 +217,7 @@
     }
 
     &__bonus {
-      position: absolute;
-      left: 5.5rem;
-      top: 1.5rem;
-      white-space: pre;
+      margin: 0;
     }
   }
 }

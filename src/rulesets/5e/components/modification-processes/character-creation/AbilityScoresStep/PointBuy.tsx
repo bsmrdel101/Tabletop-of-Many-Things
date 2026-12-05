@@ -1,4 +1,5 @@
 import Button from "@/components/library/Button";
+import Table from "@/components/library/Table";
 import AbilityScore from "@/rulesets/dnd/components/stat-block/AbilityScore";
 import { shortAbilityScoreName } from "@/rulesets/dnd/scripts/utils";
 import { characterCreationProcess5eAtom } from "@/scripts/atoms/state";
@@ -79,43 +80,56 @@ export default function PointBuy({ characterAbilities, bonuses }: Props) {
     <div className="ability-scores-step-point-buy">
       <h2>Points: { points }</h2>
 
-      <div className="ability-scores-step-point-buy__list">
-        {abilities.map((ability) => {
-          const bonus = bonuses.find((bonus) => bonus.ability.name === shortAbilityScoreName(ability.name));
+      <Table className="ability-scores-step-point-buy__table">
+        <thead>
+          <tr>
+            <th>Spend Points</th>
+            <th>Final Score</th>
+            <th>Bonuses</th>
+          </tr>
+        </thead>
+        <tbody>
+          {abilities.map((ability) => {
+            const bonus = bonuses.find((bonus) => bonus.ability.name === shortAbilityScoreName(ability.name));
 
-          return (
-            <div key={ability.id} className="ability-scores-step-point-buy__row">
-              <div className="ability-scores-step-point-buy__input">
-                <Button
-                  variants={['success']}
-                  onClick={() => onClickAddPoint(ability)}
-                >
-                  +
-                </Button>
+            return (
+              <tr key={ability.id}>
+                <td>
+                  <div className="ability-scores-step-point-buy__input">
+                    <Button
+                      variants={['success']}
+                      onClick={() => onClickAddPoint(ability)}
+                    >
+                      +
+                    </Button>
 
-                <p>{ ability.value }</p>
+                    <p>{ ability.value }</p>
 
-                <Button
-                  variants={['danger']}
-                  onClick={() => onClickRemovePoint(ability)}
-                >
-                  -
-                </Button>
-              </div>
-
-              <div style={{ position: 'relative' }}>
-                <AbilityScore abilityScore={{ ...ability, value: ability.value + (bonus?.ability.value ?? 0) }} />
-
-                {bonus &&
-                  <p className="ability-scores-step-point-buy__bonus">
-                    { bonus?.source } +{ bonus.ability.value }
-                  </p>
-                }
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                    <Button
+                      variants={['danger']}
+                      onClick={() => onClickRemovePoint(ability)}
+                    >
+                      -
+                    </Button>
+                  </div>
+                </td>
+                <td>
+                  <div style={{ display: 'flex', justifyContent: 'center' }}>
+                    <AbilityScore abilityScore={{ ...ability, value: ability.value + (bonus?.ability.value ?? 0) }} />
+                  </div>
+                </td>
+                <td>
+                  {bonus &&
+                    <p className="ability-scores-step-point-buy__bonus">
+                      { bonus.source } +{ bonus.ability.value }
+                    </p>
+                  }
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Table>
     </div>
   );
 }
