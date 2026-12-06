@@ -12,8 +12,6 @@ export default function AvgHitPoints({ characterClass, constitution, isPrimaryCl
   const levels = characterClass.lvl - (isPrimaryClass ? 1 : 0);
   const total = baseHp + (Math.max(avg + constitution, 1) * levels);
 
-  const lvl = isPrimaryClass ? `(${characterClass.lvl} - 1)` : levels;
-
 
   return (
     <>
@@ -54,8 +52,8 @@ export default function AvgHitPoints({ characterClass, constitution, isPrimaryCl
         </p>
 
         <div className="hit-points-step__value">
-          <span><em>lvl</em></span>
-          <p><strong>{ lvl }</strong></p>
+          <span><em>lvls</em></span>
+          <p><strong>{ levels }</strong></p>
         </div>
 
         <p className="hit-points-step__value--operator">

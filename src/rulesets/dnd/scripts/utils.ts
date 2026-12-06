@@ -18,6 +18,15 @@ export const formatCostDnd = (cost: Cost_dnd | null): string => {
   return `${cost.amount} ${cost.type}`;
 };
 
+export const formatDice = (dice: Dice_dnd) => {
+  const mod = dice.mod ? numPrefix(dice.mod) : '';
+  return `${dice.amount}d${dice.type}${mod}`;
+};
+
+export const createDice = (amount: number, type: number, mod = 0): Dice_dnd => {
+  return { amount, type, mod };
+};
+
 export const getHealthColor = (hp: number, maxHp: number) => {
   const healthyColor = 'var(--green-600)';
   const woundedColor = 'var(--orange-200)';
@@ -31,10 +40,6 @@ export const getHealthColor = (hp: number, maxHp: number) => {
     color = criticalColor;
   }
   return color;
-};
-
-export const createDice = (amount: number, type: number, mod = 0): Dice_dnd => {
-  return { amount, type, mod, display: `${1}d${type}${mod ? numPrefix(mod) : ''}` };
 };
 
 export const fullAbilityScoreName = (name: string): string => {

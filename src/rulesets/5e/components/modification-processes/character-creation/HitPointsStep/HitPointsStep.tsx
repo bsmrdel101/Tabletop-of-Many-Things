@@ -4,6 +4,7 @@ import { useAtom } from "jotai";
 import AvgHitPoints from "./AvgHitPoints";
 import { getAbilityScoreMod } from "@/rulesets/dnd/scripts/utils";
 import { useEffect } from "react";
+import RollHitPoints from "./RollHitPoints";
 
 interface Props {
   character: CharacterDraft_5e
@@ -56,10 +57,22 @@ export default function HitPointsStep({ character, updateCharacter }: Props) {
       </div>
 
       { process.hitPointMethod === 'average' && <h2 className="hit-points-step__total">Max HP: { maxHp }</h2> }
-      
+
       {process.hitPointMethod === 'average' &&
         character.classes.map((characterClass, i) => (
           <AvgHitPoints
+            key={characterClass.classId}
+            characterClass={characterClass}
+            constitution={constitution}
+            isPrimaryClass={i === 0}
+            isMulticlass={character.classes.length > 1}
+          />
+        ))
+      }
+
+      {process.hitPointMethod === 'roll' &&        
+        character.classes.map((characterClass, i) => (
+          <RollHitPoints
             key={characterClass.classId}
             characterClass={characterClass}
             constitution={constitution}

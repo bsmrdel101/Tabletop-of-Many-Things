@@ -36,7 +36,6 @@ type Dice_dnd = {
   amount: number
   type: number
   mod: number
-  display: string
 };
 
 type DieResult_dnd = {
