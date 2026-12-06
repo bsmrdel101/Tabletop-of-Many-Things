@@ -1,8 +1,10 @@
 import Button from "@/components/library/Button";
-import { characterCreationProcess5eAtom, gameAtom } from "@/scripts/atoms/state";
+import { gameAtom } from "@/scripts/atoms/state";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import PointBuy from "./PointBuy";
+import StandardArray from "./StandardArray";
+import { characterCreationProcess5eAtom } from "@/rulesets/5e/scripts/atoms/state";
 
 interface Props {
   character: CharacterDraft_5e
@@ -16,7 +18,12 @@ export default function AbilityScoresStep({ character, updateCharacter }: Props)
 
   useEffect(() => {
     updateCharacter((prev) => ({ ...prev, abilityScores: getScores() }));
-  }, [process.abilityScoreMethod]);
+  }, [
+    process.abilityScoreMethod,
+    process.pointBuy.abilities,
+    process.standardArray.abilities,
+    process.manual.abilities
+  ]);
 
   const getScores = (): AbilityScore_dnd[] => {
     switch (process.abilityScoreMethod) {
@@ -68,7 +75,10 @@ export default function AbilityScoresStep({ character, updateCharacter }: Props)
       </div>
 
       {process.abilityScoreMethod === 'point-buy' &&
-        <PointBuy characterAbilities={character.abilityScores} bonuses={bonuses} />
+        <PointBuy bonuses={bonuses} />
+      }
+      {process.abilityScoreMethod === 'standard-array' &&
+        <StandardArray bonuses={bonuses} />
       }
     </div>
   );

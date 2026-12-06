@@ -2,10 +2,10 @@ import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
 import Img from "@/components/library/Img";
 import Proficiencies from "@/rulesets/dnd/components/stat-block/Proficiencies";
 import { fullAbilityScoreName } from "@/rulesets/dnd/scripts/utils";
-import { areClassLevelsComplete } from "@/rulesets/dnd/scripts/classLevels";
+import { areClassLevelsComplete } from "@/rulesets/dnd/scripts/characterModificationProcess";
 import ClassLevelsStep from "@/rulesets/dnd/components/modification-processes/ClassLevelsStep";
-import { characterCreationProcess5eAtom } from "@/scripts/atoms/state";
 import { useAtom } from "jotai";
+import { characterCreationProcess5eAtom } from "@/rulesets/5e/scripts/atoms/state";
 
 interface Props {
   character: CharacterDraft_5e

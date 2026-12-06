@@ -1,32 +1,20 @@
 import Button from "@/components/library/Button";
 import Table from "@/components/library/Table";
+import { characterCreationProcess5eAtom } from "@/rulesets/5e/scripts/atoms/state";
 import AbilityScore from "@/rulesets/dnd/components/stat-block/AbilityScore";
 import { shortAbilityScoreName } from "@/rulesets/dnd/scripts/utils";
-import { characterCreationProcess5eAtom } from "@/scripts/atoms/state";
 import { useAtom } from "jotai";
-import { useEffect } from "react";
-
-interface AbilityBonus {
-  source: string
-  ability: NameValue
-}
 
 interface Props {
-  characterAbilities: AbilityScore_dnd[]
-  bonuses: AbilityBonus[]
+  bonuses: { source: string, ability: NameValue }[]
 }
 
 
-export default function PointBuy({ characterAbilities, bonuses }: Props) {
+export default function PointBuy({ bonuses }: Props) {
   const [process, setProcess] = useAtom<CharacterCreationProcess_5e>(characterCreationProcess5eAtom);
   const { points, abilities } = process.pointBuy;
 
-  useEffect(() => {
-    if (abilities.length > 0) return;
-    setProcess(({ ...process, pointBuy: { points, abilities: characterAbilities } }));
-  }, [characterAbilities]);
-
-  const updatePointBuy = (points: number, abilities: AbilityScore_dnd[]) => {
+  const update = (points: number, abilities: AbilityScore_dnd[]) => {
     setProcess((prev) => ({
       ...prev,
       pointBuy: {
@@ -52,7 +40,7 @@ export default function PointBuy({ characterAbilities, bonuses }: Props) {
 
     const cost = getPointCost(ability.value + 1);
 
-    updatePointBuy(
+    update(
       points - cost,
       abilities.map((a) => {
         if (a.name !== ability.name) return a;
@@ -66,7 +54,7 @@ export default function PointBuy({ characterAbilities, bonuses }: Props) {
 
     const refund = getPointCost(ability.value);
 
-    updatePointBuy(
+    update(
       points + refund,
       abilities.map((a) => {
         if (a.name !== ability.name) return a;
@@ -93,7 +81,7 @@ export default function PointBuy({ characterAbilities, bonuses }: Props) {
             const bonus = bonuses.find((bonus) => bonus.ability.name === shortAbilityScoreName(ability.name));
 
             return (
-              <tr key={ability.id}>
+              <tr key={ability.name}>
                 <td>
                   <div className="ability-scores-step-point-buy__input">
                     <Button
@@ -120,9 +108,7 @@ export default function PointBuy({ characterAbilities, bonuses }: Props) {
                 </td>
                 <td>
                   {bonus &&
-                    <p className="ability-scores-step-point-buy__bonus">
-                      { bonus.source } +{ bonus.ability.value }
-                    </p>
+                    <p>{ bonus.source } +{ bonus.ability.value }</p>
                   }
                 </td>
               </tr>

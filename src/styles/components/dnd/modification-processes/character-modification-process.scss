@@ -180,7 +180,7 @@
     }
   }
 
-  .ability-scores-step-point-buy {
+  .ability-scores-step-point-buy, .ability-scores-step-standard-array {
     &__table {
       th,
       td {
@@ -201,7 +201,9 @@
         width: 10rem;
       }
     }
+  }
 
+  .ability-scores-step-point-buy {
     &__input {
       display: flex;
       justify-content: center;
@@ -215,9 +217,16 @@
         font-weight: bold;
       }
     }
+  }
 
-    &__bonus {
-      margin: 0;
+  .ability-scores-step-standard-array {
+    &__options {
+      display: flex;
+      gap: 0.5rem;
+      border: 2px solid var(--blue-400);
+      border-radius: 0.3rem;
+      width: fit-content;
+      margin: 0 auto 0.3rem;
     }
   }
 }

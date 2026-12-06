@@ -4,7 +4,7 @@ interface CharacterCreationProcess_5e {
   selectedChoices: Dispatch<SetStateAction<Record<number, SelectedItemChoice_dnd>>>
   abilityScoreMethod: 'point-buy' | 'standard-array' | 'manual' | null
   pointBuy: { points: number, abilities: AbilityScore_dnd[] }
-  standardArray: { options: number[], abilities: AbilityScore_dnd[] }
+  standardArray: { options: number[], abilities: AbilityScore_dnd[], assignments: Record<string, number> }
   manual: { abilities: AbilityScore_dnd[] }
 }
 

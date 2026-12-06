@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { createDefaultAbilityScores } from "@/rulesets/dnd/scripts/characterModificationProcess";
 
 const createEmptyCharacter = (): CharacterDraft_5e => ({
   img: '/images/defaults/character.png',
@@ -8,14 +8,7 @@ const createEmptyCharacter = (): CharacterDraft_5e => ({
   lvl: 1,
   xp: 0,
   maxHp: 0,
-  abilityScores: [
-    { name: 'Strength', value: 8, prof: false } as AbilityScore_dnd,
-    { name: 'Dexterity', value: 8, prof: false } as AbilityScore_dnd,
-    { name: 'Constitution', value: 8, prof: false } as AbilityScore_dnd,
-    { name: 'Intelligence', value: 8, prof: false } as AbilityScore_dnd,
-    { name: 'Wisdom', value: 8, prof: false } as AbilityScore_dnd,
-    { name: 'Charisma', value: 8, prof: false } as AbilityScore_dnd
-  ],
+  abilityScores: createDefaultAbilityScores(),
   race: null,
   subrace: null,
   classes: [],

@@ -9,10 +9,12 @@ import AbilityScoresStep, { isAbilityScoresComplete } from "@/rulesets/5e/compon
 import FeaturesStep, { isFeaturesComplete } from "@/rulesets/5e/components/modification-processes/character-creation/FeaturesStep";
 import ClassOptionsStep, { isClassOptionsComplete } from "@/rulesets/5e/components/modification-processes/character-creation/ClassOptionsStep/ClassOptionsStep";
 import { useCharacterDraft } from "@/rulesets/5e/hooks/useCharacterDraft";
-import { characterCreationProcess5eAtom, gameAtom } from "@/scripts/atoms/state";
+import { createDefaultAbilityScores } from "@/rulesets/dnd/scripts/characterModificationProcess";
+import { gameAtom } from "@/scripts/atoms/state";
 import { getClasses } from "@/rulesets/5e/services/classesService";
 import { getRaces } from "@/rulesets/5e/services/racesService";
 import { getBackgrounds } from "@/rulesets/5e/services/backgroundsService";
+import { characterCreationProcess5eAtom } from "../scripts/atoms/state";
 
 interface Props {
   setShowCharacterCreation: (value: boolean) => void
@@ -109,9 +111,9 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       itemPage: 'gear',
       selectedChoices: {},
       abilityScoreMethod: null,
-      pointBuy: { points: 27, abilities: [] },
-      standardArray: { options: [15, 14, 13, 12, 10, 8], abilities: [] },
-      manual: { abilities: [] }
+      pointBuy: { points: 27, abilities: createDefaultAbilityScores() },
+      standardArray: { options: [15, 14, 13, 12, 10, 8], abilities: createDefaultAbilityScores(), assignments: {} },
+      manual: { abilities: createDefaultAbilityScores() }
     });
     setShowCharacterCreation(false);
     resetCharacter();

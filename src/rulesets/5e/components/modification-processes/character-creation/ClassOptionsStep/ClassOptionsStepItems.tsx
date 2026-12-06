@@ -1,9 +1,10 @@
 import Button from "@/components/library/Button";
 import { CharacterDraft5e } from "@/rulesets/5e/hooks/useCharacterDraft";
+import { characterCreationProcess5eAtom } from "@/rulesets/5e/scripts/atoms/state";
 import { getClassById } from "@/rulesets/5e/services/classesService";
 import { SearchItems_5e } from "@/rulesets/5e/services/itemsService";
 import { selectItem } from "@/rulesets/dnd/dialogs/ItemSelectionDialog";
-import { characterCreationProcess5eAtom, gameAtom } from "@/scripts/atoms/state";
+import { gameAtom } from "@/scripts/atoms/state";
 import { useQuery } from "@tanstack/react-query";
 import { useAtom } from "jotai";
 import { Fragment, useEffect, useState } from "react";

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Button from "@/components/library/Button";
-import { getTotalClassLevels } from "@/rulesets/dnd/scripts/classLevels";
+import { getTotalClassLevels } from "@/rulesets/dnd/scripts/characterModificationProcess";
 
 interface ClassOption {
   id: number

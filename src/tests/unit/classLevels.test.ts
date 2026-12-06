@@ -1,4 +1,4 @@
-import { areClassLevelsComplete, getTotalClassLevels } from '@/rulesets/dnd/scripts/classLevels';
+import { areClassLevelsComplete, getTotalClassLevels } from '@/rulesets/dnd/scripts/characterModificationProcess';
 import { describe, expect, test } from 'vitest';
 
 
