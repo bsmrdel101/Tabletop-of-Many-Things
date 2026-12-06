@@ -175,6 +175,17 @@
       margin-bottom: 1rem;
     }
 
+    &__submit-choice,
+    &__roll-button {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    &__submit-choice {
+      margin-top: -0.7rem;
+    }
+
     &--active-btn {
       background-color: var(--purple-400);
     }

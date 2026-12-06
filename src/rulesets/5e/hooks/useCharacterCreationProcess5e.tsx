@@ -56,7 +56,7 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
     background: !isBackgroundComplete(character),
     classOptions: !isClassOptionsComplete(character, classes, process),
     abilityScore: !isAbilityScoresComplete(character),
-    hitPoints: !isHitPointsComplete(character),
+    hitPoints: !isHitPointsComplete(character, process),
     features: !isFeaturesComplete(character)
   };
 
@@ -98,7 +98,7 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       title: 'Hit Points',
       content: <HitPointsStep character={character} updateCharacter={updateCharacter} />,
       changesRequired: changesRequired.hitPoints,
-      hidden: character.lvl <= 1 || character.classes.length === 0
+      hidden: character.lvl <= 1 || character.classes.reduce((acc, c) => acc + c.lvl, 0) < character.lvl
     },
     {
       name: 'Features',

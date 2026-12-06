@@ -55,6 +55,7 @@ export default function ClassesStep({ character, updateCharacter, classes }: Pro
             <p style={{ whiteSpace: 'pre-wrap' }}><em>{ selectedClass.description }</em></p>
           }
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
+            <p><strong>Base HP: </strong> { selectedClass.hitDice }</p>
             <p><strong>Saving Throws: </strong> { selectedClass.saves.map((save) => fullAbilityScoreName(save)).join(', ') }</p>
             <Proficiencies proficiencies={selectedClass.proficiencies} noStyle={true} />
             <div>

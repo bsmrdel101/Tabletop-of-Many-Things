@@ -21,44 +21,48 @@ export default function AvgHitPoints({ characterClass, constitution, isPrimaryCl
       
       <div className="hit-points-step__display">
         {isPrimaryClass &&
+          <div className="hit-points-step__value">
+            <span><em>hp</em></span>
+            <p><strong>{ baseHp }</strong></p>
+          </div>
+        }
+
+        {levels > 0 &&
           <>
+            {isPrimaryClass &&
+              <p className="hit-points-step__value--operator">
+                <strong>+</strong>
+              </p>
+            }
+
             <div className="hit-points-step__value">
-              <span><em>hp</em></span>
-              <p><strong>{ baseHp }</strong></p>
+              <span><em>avg</em></span>
+              <p><strong>{'('}{ avg }</strong></p>
             </div>
 
             <p className="hit-points-step__value--operator">
               <strong>+</strong>
             </p>
+
+            <div className="hit-points-step__value">
+              <span><em>con</em></span>
+              <p><strong>{ constitution }{')'}</strong></p>
+            </div>
+
+            <p className="hit-points-step__value--operator" style={{ marginBottom: '-0.26rem' }}>
+              <strong>*</strong>
+            </p>
+
+            <div className="hit-points-step__value">
+              <span><em>lvls</em></span>
+              <p><strong>{ levels }</strong></p>
+            </div>
+
+            <p className="hit-points-step__value--operator">
+              <strong>= { total }</strong>
+            </p>
           </>
         }
-
-        <div className="hit-points-step__value">
-          <span><em>avg</em></span>
-          <p><strong>{'('}{ avg }</strong></p>
-        </div>
-
-        <p className="hit-points-step__value--operator">
-          <strong>+</strong>
-        </p>
-
-        <div className="hit-points-step__value">
-          <span><em>con</em></span>
-          <p><strong>{ constitution }{')'}</strong></p>
-        </div>
-
-        <p className="hit-points-step__value--operator" style={{ marginBottom: '-0.26rem' }}>
-          <strong>*</strong>
-        </p>
-
-        <div className="hit-points-step__value">
-          <span><em>lvls</em></span>
-          <p><strong>{ levels }</strong></p>
-        </div>
-
-        <p className="hit-points-step__value--operator">
-          <strong>= { total }</strong>
-        </p>
       </div>
     </>
   );
