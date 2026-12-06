@@ -9,5 +9,7 @@ export const characterCreationProcess5eAtom = atom<CharacterCreationProcess_5e>(
   abilityScoreMethod: null,
   pointBuy: { points: 27, abilities: createDefaultAbilityScores() },
   standardArray: { options: [15, 14, 13, 12, 10, 8], abilities: createDefaultAbilityScores(), assignments: {} },
-  manual: { abilities: createDefaultAbilityScores() }
+  manual: { abilities: createDefaultAbilityScores() },
+  hitPointMethod: null,
+  hpRolls: [[]]
 });

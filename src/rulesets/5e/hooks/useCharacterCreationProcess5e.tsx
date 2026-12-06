@@ -15,6 +15,7 @@ import { getClasses } from "@/rulesets/5e/services/classesService";
 import { getRaces } from "@/rulesets/5e/services/racesService";
 import { getBackgrounds } from "@/rulesets/5e/services/backgroundsService";
 import { characterCreationProcess5eAtom } from "../scripts/atoms/state";
+import HitPointsStep, { isHitPointsComplete } from "../components/modification-processes/character-creation/HitPointsStep/HitPointsStep";
 
 interface Props {
   setShowCharacterCreation: (value: boolean) => void
@@ -55,6 +56,7 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
     background: !isBackgroundComplete(character),
     classOptions: !isClassOptionsComplete(character, classes, process),
     abilityScore: !isAbilityScoresComplete(character),
+    hitPoints: !isHitPointsComplete(character),
     features: !isFeaturesComplete(character)
   };
 
@@ -93,9 +95,10 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
     },
     {
       name: 'Hit Points',
-      content: <AbilityScoresStep character={character} updateCharacter={updateCharacter} />,
-      changesRequired: changesRequired.abilityScore,
-      hidden: character.lvl <= 1
+      title: 'Hit Points',
+      content: <HitPointsStep character={character} updateCharacter={updateCharacter} />,
+      changesRequired: changesRequired.hitPoints,
+      hidden: character.lvl <= 1 || character.classes.length === 0
     },
     {
       name: 'Features',
@@ -113,7 +116,9 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       abilityScoreMethod: null,
       pointBuy: { points: 27, abilities: createDefaultAbilityScores() },
       standardArray: { options: [15, 14, 13, 12, 10, 8], abilities: createDefaultAbilityScores(), assignments: {} },
-      manual: { abilities: createDefaultAbilityScores() }
+      manual: { abilities: createDefaultAbilityScores() },
+      hitPointMethod: null,
+      hpRolls: [[]]
     });
     setShowCharacterCreation(false);
     resetCharacter();

@@ -6,6 +6,8 @@ interface CharacterCreationProcess_5e {
   pointBuy: { points: number, abilities: AbilityScore_dnd[] }
   standardArray: { options: number[], abilities: AbilityScore_dnd[], assignments: Record<string, number> }
   manual: { abilities: AbilityScore_dnd[] }
+  hitPointMethod: 'average' | 'roll' | null
+  hpRolls: Record<number, number[]>
 }
 
 type CharacterDraft_5e = {

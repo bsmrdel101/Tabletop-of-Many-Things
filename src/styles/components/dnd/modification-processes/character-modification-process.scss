@@ -229,4 +229,40 @@
       margin: 0 auto 0.3rem;
     }
   }
+
+  .hit-points-step {
+    width: 100%;
+
+    &__top-buttons {
+      display: flex;
+      gap: 0.3rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    &--active-btn {
+      background-color: var(--purple-400);
+    }
+
+    &__display {
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem;
+      margin: 0.5rem;
+    }
+
+    &__value {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+
+      &--operator {
+        align-content: end;
+      }
+
+      span {
+        color: var(--grey-490);
+      }
+    }
+  }
 }
