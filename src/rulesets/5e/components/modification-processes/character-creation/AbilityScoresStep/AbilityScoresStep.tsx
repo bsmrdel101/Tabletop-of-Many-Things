@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import PointBuy from "./PointBuy";
 import StandardArray from "./StandardArray";
 import { characterCreationProcess5eAtom } from "@/rulesets/5e/scripts/atoms/state";
+import ManualEntry from "./ManualEntry";
 
 interface Props {
   character: CharacterDraft_5e
@@ -63,7 +64,7 @@ export default function AbilityScoresStep({ character, updateCharacter }: Props)
           Standard Array
         </Button>
 
-        {game?.settings.dnd?.manualAbilityEntry &&
+        {character.settings.manualAbilityEntry &&
           <Button
           variants={['dark']}
           className={process.abilityScoreMethod === 'manual' ? 'ability-scores-step--active-btn' : ''}
@@ -79,6 +80,9 @@ export default function AbilityScoresStep({ character, updateCharacter }: Props)
       }
       {process.abilityScoreMethod === 'standard-array' &&
         <StandardArray bonuses={bonuses} />
+      }
+      {process.abilityScoreMethod === 'manual' &&
+        <ManualEntry bonuses={bonuses} />
       }
     </div>
   );

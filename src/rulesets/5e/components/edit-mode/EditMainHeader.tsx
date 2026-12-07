@@ -186,7 +186,7 @@ function EditMainHeader({ characterId, characterImg, characterName, characterCla
           </div>
 
           <div className="character-sheet-main-header__lvl-manager">
-            { game?.settings.dnd?.usingXp && <p>XP: { characterXp } / { xpForNextLevel(characterLvl) }</p> }
+            { game?.settings.dnd?.useXp && <p>XP: { characterXp } / { xpForNextLevel(characterLvl) }</p> }
             <Button variants={['thin']}>Level Up</Button>
           </div>
         </div>

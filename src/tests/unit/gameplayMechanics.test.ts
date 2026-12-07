@@ -5,15 +5,15 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 describe('createDice', () => {
   test('Make dice object', () => {
-    expect(createDice(1, 20)).toEqual({ amount: 1, type: 20, mod: 0, display: '1d20' });
+    expect(createDice(1, 20)).toEqual({ amount: 1, type: 20, mod: 0 });
   });
 
   test('Make dice object with mod', () => {
-    expect(createDice(1, 12, 4)).toEqual({ amount: 1, type: 12, mod: 4, display: '1d12+4' });
+    expect(createDice(1, 12, 4)).toEqual({ amount: 1, type: 12, mod: 4 });
   });
 
   test('Make dice object with negative mod', () => {
-    expect(createDice(1, 12, -4)).toEqual({ amount: 1, type: 12, mod: -4, display: '1d12-4' });
+    expect(createDice(1, 12, -4)).toEqual({ amount: 1, type: 12, mod: -4 });
   });
 });
 
@@ -24,7 +24,7 @@ describe('rollDice', () => {
 
   test('Single dice', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
-    const dice = [{ amount: 1, type: 20, mod: 0, display: '1d20' }];
+    const dice = [{ amount: 1, type: 20, mod: 0 }];
     const { total, rolled } = rollDice(dice);
     expect(total).toEqual(5);
     expect(rolled).toEqual(5);
@@ -32,7 +32,7 @@ describe('rollDice', () => {
 
   test('Single dice with mod', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
-    const dice = [{ amount: 1, type: 20, mod: 2, display: '1d20+2' }];
+    const dice = [{ amount: 1, type: 20, mod: 2 }];
     const { total, rolled } = rollDice(dice, 2);
     expect(total).toEqual(9);
     expect(rolled).toEqual(7);
@@ -41,8 +41,8 @@ describe('rollDice', () => {
   test('Multiple dice', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
     const dice = [
-      { amount: 1, type: 10, mod: 0, display: '1d10' },
-      { amount: 2, type: 6, mod: 2, display: '2d6+2' }
+      { amount: 1, type: 10, mod: 0 },
+      { amount: 2, type: 6, mod: 2 }
     ];
     const { total, rolled } = rollDice(dice);
     expect(total).toEqual(9);
@@ -52,9 +52,9 @@ describe('rollDice', () => {
   test('Multiple dice with mod', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
     const dice = [
-      { amount: 1, type: 10, mod: 0, display: '1d10' },
-      { amount: 2, type: 6, mod: 2, display: '2d6+2' },
-      { amount: 3, type: 4, mod: 1, display: '3d4+1' },
+      { amount: 1, type: 10, mod: 0 },
+      { amount: 2, type: 6, mod: 2 },
+      { amount: 3, type: 4, mod: 1 },
     ];
     const { total, rolled } = rollDice(dice, 4);
     expect(total).toEqual(17);
@@ -64,16 +64,16 @@ describe('rollDice', () => {
   test('Many dice with mod', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
     const dice = [
-      { amount: 1, type: 10, mod: 0, display: '1d10' },
-      { amount: 2, type: 6, mod: 2, display: '2d6+2' },
-      { amount: 3, type: 4, mod: 1, display: '3d4+1' },
-      { amount: 2, type: 8, mod: 1, display: '2d8+1' },
-      { amount: 1, type: 6, mod: 0, display: '1d6' },
-      { amount: 2, type: 10, mod: 4, display: '2d10+4' },
-      { amount: 1, type: 12, mod: 0, display: '1d12' },
-      { amount: 10, type: 6, mod: 3, display: '10d6+3' },
-      { amount: 3, type: 4, mod: 1, display: '3d4+1' },
-      { amount: 3, type: 6, mod: 0, display: '3d6' }
+      { amount: 1, type: 10, mod: 0 },
+      { amount: 2, type: 6, mod: 2 },
+      { amount: 3, type: 4, mod: 1 },
+      { amount: 2, type: 8, mod: 1 },
+      { amount: 1, type: 6, mod: 0 },
+      { amount: 2, type: 10, mod: 4 },
+      { amount: 1, type: 12, mod: 0 },
+      { amount: 10, type: 6, mod: 3 },
+      { amount: 3, type: 4, mod: 1 },
+      { amount: 3, type: 6, mod: 0 }
     ];
     const { total, rolled } = rollDice(dice, 6);
     expect(total).toEqual(72);
@@ -83,8 +83,8 @@ describe('rollDice', () => {
   test('Multiple dice with negative mod', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.2);
     const dice = [
-      { amount: 1, type: 10, mod: 0, display: '1d10' },
-      { amount: 2, type: 6, mod: -1, display: '2d6-1' },
+      { amount: 1, type: 10, mod: 0 },
+      { amount: 2, type: 6, mod: -1 },
     ];
     const { total, rolled } = rollDice(dice, -2);
     expect(total).toEqual(4);

@@ -38,6 +38,16 @@ type CharacterDraft_5e = {
   languages: string[]
   currency: Cost_dnd[]
   spellcasting: Spellcasting_dnd | null
+  settings: CharacterDraftSettings_5e
+};
+
+type CharacterDraftSettings_5e = {
+  useCoinWeight: boolean
+  useXp: boolean
+  trackNormalArrows: boolean
+  manualAbilityEntry: boolean
+  buyStartingEquipment: boolean
+  tashasRaceRules: boolean
 };
 
 type Class_5e = {

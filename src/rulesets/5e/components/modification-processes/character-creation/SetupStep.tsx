@@ -22,7 +22,7 @@ export default function SetupStep({ character, updateCharacter }: Props) {
     setGame(res);
   };
 
-
+  
   return (
     <div className="setup-step">
       <h2>Character</h2>
@@ -79,26 +79,38 @@ export default function SetupStep({ character, updateCharacter }: Props) {
       <div style={game ? { color: 'var(--grey-500)' } : {}}>
         <Checkbox
           label="Use XP"
+          checked={character.settings.useCoinWeight}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, useCoinWeight: e.target.checked } }))}
           disabled={!!game}
         />
         <Checkbox
           label="Use coin weight"
+          checked={character.settings.useXp}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, useXp: e.target.checked } }))}
           disabled={!!game}
         />
         <Checkbox
           label="Track normal arrows"
+          checked={character.settings.trackNormalArrows}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, trackNormalArrows: e.target.checked } }))}
           disabled={!!game}
         />
         <Checkbox
           label="Allow manual entry for ability scores"
+          checked={character.settings.manualAbilityEntry}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, manualAbilityEntry: e.target.checked } }))}
           disabled={!!game}
         />
         <Checkbox
           label="Allow buying starting equipment with gold"
+          checked={character.settings.buyStartingEquipment}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, buyStartingEquipment: e.target.checked } }))}
           disabled={!!game}
         />
         <Checkbox
           label="Allow Tasha's rules for races"
+          checked={character.settings.tashasRaceRules}
+          onChange={(e) => updateCharacter((prev) => ({ ...prev, settings: { ...character.settings, tashasRaceRules: e.target.checked } }))}
           disabled={!!game}
         />
       </div>

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { createDefaultAbilityScores } from "@/rulesets/dnd/scripts/characterModificationProcess";
+import { useAtom } from "jotai";
+import { gameAtom } from "@/scripts/atoms/state";
 
-const createEmptyCharacter = (): CharacterDraft_5e => ({
+const createEmptyCharacter = (game: Game | null): CharacterDraft_5e => ({
   img: '/images/defaults/character.png',
   name: 'Unnamed Character',
   ruleset: null,
@@ -34,7 +36,15 @@ const createEmptyCharacter = (): CharacterDraft_5e => ({
   dmgImmunities: [],
   languages: [],
   currency: [],
-  spellcasting: null
+  spellcasting: null,
+  settings: {
+    useCoinWeight: game?.settings.dnd?.useCoinWeight ?? false,
+    useXp: game?.settings.dnd?.useXp ?? false,
+    trackNormalArrows: game?.settings.dnd?.trackNormalArrows ?? false,
+    manualAbilityEntry: game?.settings.dnd?.manualAbilityEntry ?? true,
+    buyStartingEquipment: game?.settings.dnd?.buyStartingEquipment ?? true,
+    tashasRaceRules: game?.settings.dnd?.tashasRaceRules ?? false
+  }
 });
 
 export const CharacterDraft5e = {
@@ -201,7 +211,8 @@ export const CharacterDraft5e = {
 
 
 export function useCharacterDraft() {
-  const [character, setCharacter] = useState<CharacterDraft_5e>(createEmptyCharacter());
+  const [game] = useAtom<Game | null>(gameAtom);
+  const [character, setCharacter] = useState<CharacterDraft_5e>(createEmptyCharacter(game));
 
   const updateCharacter = (callback: (character: CharacterDraft_5e) => CharacterDraft_5e) => {
     setCharacter((prev) => callback(prev));
@@ -211,6 +222,6 @@ export function useCharacterDraft() {
   return {
     character,
     updateCharacter,
-    resetCharacter: () => setCharacter(createEmptyCharacter())
+    resetCharacter: () => setCharacter(createEmptyCharacter(game))
   };
 }

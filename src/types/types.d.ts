@@ -57,10 +57,12 @@ type Game = {
 
 type GameSettings = {
   dnd?: {
-    ignoreCoinWeight: boolean
-    usingXp: boolean
+    useCoinWeight: boolean
+    useXp: boolean
     trackNormalArrows: boolean
     manualAbilityEntry: boolean
+    buyStartingEquipment: boolean
+    tashasRaceRules: boolean
   }
 };
 
