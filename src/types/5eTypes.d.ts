@@ -37,7 +37,7 @@ type CharacterDraft_5e = {
   dmgImmunities: string[]
   languages: string[]
   currency: Cost_dnd[]
-  spellcasting: Spellcasting_5e | null
+  spellcasting: Spellcasting_dnd | null
 };
 
 type Class_5e = {
@@ -55,7 +55,6 @@ type Class_5e = {
   levels: Level_dnd[]
   multiClassing: MultiClassing_dnd
   subclasses: Subclass_5e[]
-  features: Feature_dnd[]
 };
 
 type PlayerClass_5e = {
@@ -184,14 +183,4 @@ type Item_5e = {
     twoHandedDmg: Damage_dnd | null
     range: Range_dnd | null
   } | null
-};
-
-type Spellcasting_5e = {
-  ability: string
-  dc: number
-  mod: number
-  class: string
-  slots: SpellSlots_dnd
-  pactSlots: PactSlots_dnd
-  spells: Spell_dnd[]
 };

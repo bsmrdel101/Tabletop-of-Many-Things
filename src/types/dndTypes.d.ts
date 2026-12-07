@@ -125,6 +125,7 @@ type Character_dnd = {
   feats: Feat_5e[] | Feat_2024[]
   traits: Trait_dnd[]
   features: Feature_dnd[]
+  classSpecificValues: Object
   currentHitDice: Dice_dnd[]
   speeds: Speed_dnd[]
   senses: NameValue[]
@@ -136,7 +137,7 @@ type Character_dnd = {
   dmgImmunities: string[]
   languages: string[]
   currency: Cost_dnd[]
-  spellcasting: Spellcasting_5e | Spellcasting_2024 | null
+  spellcasting: Spellcasting_dnd | null
   ruleset: Ruleset
   targets: Token_dnd[]
 };
@@ -179,7 +180,10 @@ type Feature_dnd = {
 };
 
 type Level_dnd = {
-  name: string
+  lvl: number
+  spellcasting: Spellcasting_dnd | null
+  classSpecific: Object
+  features: Feature_dnd[]
 };
 
 type Creature_dnd = {
@@ -325,6 +329,15 @@ type PactSlots_dnd = {
 type SpellRange_dnd = {
   type: 'feet' | 'mile' | 'touch' | 'self' | 'unlimited' | 'sight' | 'special'
   amount?: number
+};
+
+type Spellcasting_dnd = {
+  ability: string
+  class: string
+  cantripsKnown: number
+  slots: SpellSlots_dnd
+  pactSlots: PactSlots_dnd
+  spells: Spell_dnd[]
 };
 
 type Spell_dnd = {

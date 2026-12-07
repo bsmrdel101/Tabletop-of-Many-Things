@@ -70,13 +70,3 @@ type Feat_dnd = {
   features: Feature_dnd[]
   actions: Action_dnd[]
 };
-
-type Spellcasting_2024 = {
-  ability: string
-  dc: number
-  mod: number
-  class: string
-  slots: SpellSlots_dnd
-  pactSlots: PactSlots_dnd
-  spells: Spell_dnd[]
-};
