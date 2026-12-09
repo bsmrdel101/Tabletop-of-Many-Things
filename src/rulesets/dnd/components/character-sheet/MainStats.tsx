@@ -1,10 +1,11 @@
 import BoxStat from "@/components/BoxStat";
 import { profFromLvl } from "@/rulesets/dnd/scripts/gameSystemsInfo";
 import { numPrefix } from "@/scripts/tools/utils";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import EditArmorDialog from "./dialogs/EditArmorDialog";
 import { rollInit } from "../../scripts/gameplayMechanics";
 import Img from "@/components/library/Img";
+import { statManager } from "../../scripts/statManager";
 
 interface Props {
   character: Character_dnd
@@ -13,10 +14,7 @@ interface Props {
 
 export default function MainStats({ character }: Props) {
   const [editAcOpen, setEditAcOpen] = useState(false);
-
-  const init = useMemo(() => {
-    return character.abilityScores.find((score) => score.name === 'dex')?.mod ?? 0;
-  }, [character]);
+  const init = statManager.getInitiative(character);
 
 
   return (

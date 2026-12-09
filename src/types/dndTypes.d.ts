@@ -98,6 +98,8 @@ type Map_dnd = {
   boardState: Token_dnd[]
 };
 
+type Entity_dnd = Character_dnd | Creature_dnd;
+
 type Character_dnd = {
   id: number
   user: User
@@ -107,12 +109,9 @@ type Character_dnd = {
   lvl: number
   xp: number
   acOverride: number
-  acMod: number
   ac: number
   maxHpOverride: number
-  maxHpMod: number
   maxHp: number
-  maxHpDmg: number
   hp: number
   tempHp: number
   insp?: boolean
@@ -140,6 +139,7 @@ type Character_dnd = {
   spellcasting: Spellcasting_dnd | null
   ruleset: Ruleset
   targets: Token_dnd[]
+  statuses: Status_dnd[]
 };
 
 type BardicInsp_dnd = {
@@ -213,6 +213,7 @@ type Creature_dnd = {
   legActions: NameDesc[]
   targets: (Creature_dnd | Character_dnd)[]
   spellcasting?: Spellcasting_dnd
+  statuses: Status_dnd[]
 };
 
 type Skill_dnd = {
@@ -249,9 +250,10 @@ type Speed_dnd = {
   hover: boolean
 };
 
+type AbilityScoreName_dnd = 'Strength' | 'Dexterity' | 'Constitution' | 'Intelligence' | 'Wisdom' | 'Charisma';
 type AbilityScore_dnd = {
   id: number
-  name: string
+  name: AbilityScoreName_dnd
   value: number
   prof: boolean
 };
@@ -368,4 +370,22 @@ type MultiClassing_dnd = {
   prerequisites: NameValue[]
   proficiencies: Prof_dnd
   profChoices: ProfChoice_dnd[]
+};
+
+type StatusDuration_dnd = {
+  type: 'permanent' | 'rounds' | 'turns'
+  remaining?: number
+};
+
+type Status_dnd = {
+  id: number
+  level?: number
+  source: { id: number, name: string, type: string }
+  duration: StatusDuration_dnd
+  effects: StatusEffect_dnd[]
+};
+
+type StatusEffect_dnd = {
+  stat: string
+  modifier: number
 };
