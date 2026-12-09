@@ -72,6 +72,10 @@
   --overlay: rgba(0, 0, 0, 0.5);
 
   /* Components */
+  --hp-healthy: var(--green-600);
+  --hp-wounded: var(--orange-200);
+  --hp-critical: var(--red-500);
+
   --temp-hp: var(--blue-500);
   --healing: var(--green-400);
   --restore: var(--lime-200);

@@ -102,6 +102,7 @@ type Entity_dnd = Character_dnd | Creature_dnd;
 
 type Character_dnd = {
   id: number
+  kind: 'character'
   user: User
   img: string
   name: string
@@ -188,6 +189,7 @@ type Level_dnd = {
 
 type Creature_dnd = {
   id: number
+  kind: 'creature'
   asset: Asset
   name: string
   source: Source
@@ -196,6 +198,8 @@ type Creature_dnd = {
   alignment: string
   ac: number
   maxHp: number
+  hp: number
+  tempHp: number
   hitDice: string
   abilityScores: AbilityScore_dnd[]
   cr: number

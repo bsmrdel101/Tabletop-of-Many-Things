@@ -23,9 +23,15 @@ export const statManager = {
     return base + mod;
   },
 
-  getInitiative: (entity: Entity_dnd) => {
+  getInitiative: (entity: Entity_dnd): number => {
     const base = statManager.getAbilityScoreMod(entity, 'Dexterity');
     const mod = statusManager.getModifier(entity, 'initiative');
+    return base + mod;
+  },
+
+  getArmorClass: (entity: Entity_dnd): number => {
+    const base = 10 + statManager.getAbilityScoreMod(entity, 'Dexterity');
+    const mod = statusManager.getModifier(entity, 'ac');
     return base + mod;
   }
 };

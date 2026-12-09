@@ -28,9 +28,9 @@ export const createDice = (amount: number, type: number, mod = 0): Dice_dnd => {
 };
 
 export const getHealthColor = (hp: number, maxHp: number) => {
-  const healthyColor = 'var(--green-600)';
-  const woundedColor = 'var(--orange-200)';
-  const criticalColor = 'var(--red-500)';
+  const healthyColor = 'var(--hp-healthy)';
+  const woundedColor = 'var(--hp-wounded)';
+  const criticalColor = 'var(--hp-critical)';
   let color = healthyColor;
   
   if (hp <= maxHp * 0.5) {
