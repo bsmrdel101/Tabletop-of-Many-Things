@@ -61,10 +61,11 @@ type PlayerBackground_2024 = {
   name: string
 };
 
-type Feat_dnd = {
+type Feat_2024 = {
   id: number
   name: string
-  desc: string
+  source: Source
+  description: string | null
   prerequisites: Prerequisites_dnd | null
   abilityIncrease: { abilityScore: AbilityScore_dnd, amount: number } | null
   features: Feature_dnd[]

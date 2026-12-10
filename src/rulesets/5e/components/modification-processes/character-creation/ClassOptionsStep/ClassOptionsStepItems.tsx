@@ -133,14 +133,7 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
       const items = (await selectItem(search, customChoice.amount))
         .map((i) => ({ itemId: i.id, source: i.source, qty: 1, data: { name: i.name, desc: '' } }));
 
-      if (items.length === 0) {
-        setProcess((prev) => {
-          const selectedChoices = { ...prev.selectedChoices };
-          delete selectedChoices[index];
-          return { ...prev, selectedChoices };
-        });
-        return;
-      }
+      if (items.length === 0) return;
 
       setProcess((prev) => ({
         ...prev,

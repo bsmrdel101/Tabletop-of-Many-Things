@@ -103,6 +103,7 @@ type Entity_dnd = Character_dnd | Creature_dnd;
 type Character_dnd = {
   id: number
   kind: 'character'
+  ruleset: Ruleset
   user: User
   img: string
   name: string
@@ -138,7 +139,6 @@ type Character_dnd = {
   languages: string[]
   currency: Cost_dnd[]
   spellcasting: Spellcasting_dnd | null
-  ruleset: Ruleset
   targets: Token_dnd[]
   statuses: Status_dnd[]
 };

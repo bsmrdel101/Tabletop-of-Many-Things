@@ -25,6 +25,7 @@ type CharacterDraft_5e = {
   feats: Feat_5e[]
   traits: Trait_dnd[]
   features: Feature_dnd[]
+  classSpecificValues: Object
   currentHitDice: Dice_dnd[]
   speeds: Speed_dnd[]
   senses: NameValue[]

@@ -18,6 +18,7 @@ const createEmptyCharacter = (game: Game | null): CharacterDraft_5e => ({
   feats: [],
   traits: [],
   features: [],
+  classSpecificValues: {},
   currentHitDice: [],
   speeds: [],
   senses: [],

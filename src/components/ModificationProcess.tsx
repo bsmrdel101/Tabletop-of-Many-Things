@@ -14,12 +14,13 @@ export interface ModificationStep {
 interface Props {
   open: boolean
   onClose: () => void
+  onFinish: () => void
   steps: ModificationStep[]
   className?: string
 }
 
 
-export default function ModificationProcess({ open, onClose, steps, className }: Props) {
+export default function ModificationProcess({ open, onClose, onFinish, steps, className }: Props) {
   const [selectedStep, setSelectedStep] = useState(0);
 
   const onClickFinish = async () => {
@@ -31,7 +32,7 @@ export default function ModificationProcess({ open, onClose, steps, className }:
 
     if (!await ask('Are you sure you want to finish?')) return;
     setSelectedStep(0);
-    onClose();
+    onFinish();
   };
 
   const onClickCancel = async () => {

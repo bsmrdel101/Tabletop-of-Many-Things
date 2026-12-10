@@ -1,6 +1,30 @@
 import api from "@/scripts/config/axios";
-import { addAsset } from "@/services/assetsService";
-import { uploadToBucket } from "@/services/bucketService";
+
+interface NewCharacter {
+  ruleset: Ruleset
+  name: string
+  maxHp: number
+  abilityScores: AbilityScore_dnd[]
+  race: Race_5e | null
+  subrace: Subrace_5e | null
+  classes: PlayerClass_5e[] | PlayerClass_2024[]
+  background: Background_5e | Background_2024 | null
+  feats: Feat_5e[] | Feat_2024[]
+  traits: Trait_dnd[]
+  features: Feature_dnd[]
+  classSpecificValues: Object
+  speeds: Speed_dnd[]
+  senses: NameValue[]
+  proficiencies: Prof_dnd
+  skills: Skill_dnd[]
+  resistances: string[]
+  vulnerabilities: string[]
+  condImmunities: string[]
+  dmgImmunities: string[]
+  languages: string[]
+  currency: Cost_dnd[]
+  spellcasting: Spellcasting_dnd | null
+}
 
 
 const parseCharacter5eData = (character: any) => {
@@ -12,7 +36,7 @@ const parseCharacter5eData = (character: any) => {
 
 export const getCharactersByUser = async (): Promise<CharacterCard_dnd[]> => {
   try {
-    const res = await api.get(`/api/v1/5e/characters`);
+    const res = await api.get(`/api/v1/dnd/characters`);
     return res.data;
   } catch (error) {
     console.error(error);
@@ -22,7 +46,7 @@ export const getCharactersByUser = async (): Promise<CharacterCard_dnd[]> => {
 
 export const getCharacterById = async (id: number): Promise<Character_dnd | null> => {
   try {
-    const res = await api.get(`/api/v1/5e/characters/${id}`);
+    const res = await api.get(`/api/v1/dnd/characters/${id}`);
     return parseCharacter5eData(res.data);
   } catch (error) {
     console.error(error);
@@ -32,11 +56,9 @@ export const getCharacterById = async (id: number): Promise<Character_dnd | null
 
 // === POST routes === //
 
-export const addCharacter = async (name: string, img: File | null, ruleset: Ruleset) => {
+export const addCharacter = async (character: NewCharacter) => {
   try {
-    const url = img && await uploadToBucket('tokens', img);
-    const assetId = (url && img) ? await addAsset(null, img.name, 'assets', url) : 1;
-    await api.post(`/api/v1/5e/characters`, { name, assetId, ruleset });
+    await api.post(`/api/v1/dnd/characters`, { character });
   } catch (error) {
     console.error(error);
   }
@@ -46,7 +68,7 @@ export const addCharacter = async (name: string, img: File | null, ruleset: Rule
 
 export const editCharacterHealth = async (id: number, hp: number, tempHp: number) => {
   try {
-    await api.patch(`/api/v1/5e/characters/health`, { id, hp, tempHp });
+    await api.patch(`/api/v1/dnd/characters/health`, { id, hp, tempHp });
   } catch (error) {
     console.error(error);
   }
@@ -54,7 +76,7 @@ export const editCharacterHealth = async (id: number, hp: number, tempHp: number
 
 export const editCharacterMaxHp = async (id: number, maxHpMod: number, maxHpOverride: number, maxHpDmg: number, maxHp: number) => {
   try {
-    await api.patch(`/api/v1/5e/characters/max-hp`, { id, maxHpMod, maxHpOverride, maxHpDmg, maxHp });
+    await api.patch(`/api/v1/dnd/characters/max-hp`, { id, maxHpMod, maxHpOverride, maxHpDmg, maxHp });
   } catch (error) {
     console.error(error);
   }
@@ -62,7 +84,7 @@ export const editCharacterMaxHp = async (id: number, maxHpMod: number, maxHpOver
 
 export const editCharacterInspiration = async (id: number, insp: boolean) => {
   try {
-    await api.patch(`/api/v1/5e/characters/insp`, { id, insp });
+    await api.patch(`/api/v1/dnd/characters/insp`, { id, insp });
   } catch (error) {
     console.error(error);
   }
@@ -72,7 +94,7 @@ export const editCharacterInspiration = async (id: number, insp: boolean) => {
 
 export const editCharacter = async (character: Character_dnd) => {
   try {
-    await api.put(`/api/v1/5e/characters`, character);
+    await api.put(`/api/v1/dnd/characters`, character);
   } catch (error) {
     console.error(error);
   }
@@ -82,7 +104,7 @@ export const editCharacter = async (character: Character_dnd) => {
 
 export const deleteCharacter = async (id: number) => {
   try {
-    await api.delete(`/api/v1/5e/characters/${id}`);
+    await api.delete(`/api/v1/dnd/characters/${id}`);
   } catch (error) {
     console.error(error);
   }

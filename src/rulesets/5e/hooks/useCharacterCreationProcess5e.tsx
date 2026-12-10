@@ -16,6 +16,7 @@ import { getRaces } from "@/rulesets/5e/services/racesService";
 import { getBackgrounds } from "@/rulesets/5e/services/backgroundsService";
 import { characterCreationProcess5eAtom } from "../scripts/atoms/state";
 import HitPointsStep, { isHitPointsComplete } from "../components/modification-processes/character-creation/HitPointsStep/HitPointsStep";
+import { addCharacter } from "@/rulesets/dnd/services/charactersService";
 
 interface Props {
   setShowCharacterCreation: (value: boolean) => void
@@ -125,6 +126,46 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
     refetch();
   };
 
+  const onFinish = async () => {
+    const proficiencies: Prof_dnd = Object.fromEntries(
+      Object.entries(character.proficiencies).map(([category, values]) => [
+        category,
+        values.map(value => value.name)
+      ])
+    ) as Prof_dnd;
 
-  return { steps, onClose };
+    const skills: Skill_dnd[] = [];
+
+    const newCharacter = {
+      ruleset: '5e' as Ruleset,
+      name: character.name,
+      maxHp: character.maxHp,
+      abilityScores: character.abilityScores,
+      race: character.race,
+      subrace: character.subrace,
+      classes: character.classes,
+      background: character.background,
+      feats: character.feats,
+      traits: character.traits,
+      features: character.features,
+      classSpecificValues: character.classSpecificValues,
+      speeds: character.speeds,
+      senses: character.senses,
+      proficiencies,
+      skills,
+      resistances: character.resistances,
+      vulnerabilities: character.vulnerabilities,
+      condImmunities: character.condImmunities,
+      dmgImmunities: character.dmgImmunities,
+      languages: character.languages,
+      currency: character.currency,
+      spellcasting: character.spellcasting
+    };
+
+    await addCharacter(newCharacter);
+    await onClose();
+  };
+
+
+  return { steps, onClose, onFinish };
 }
