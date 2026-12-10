@@ -24,7 +24,7 @@ type CharacterDraft_5e = {
   background: Background_5e | null
   feats: Feat_5e[]
   traits: Trait_dnd[]
-  features: Feature_dnd[]
+  features: Feature_5e[]
   classSpecificValues: Object
   currentHitDice: Dice_dnd[]
   speeds: Speed_dnd[]
@@ -63,7 +63,7 @@ type Class_5e = {
   saves: string[]
   startingItems: ItemSelection_dnd[]
   startingItemChoices: ItemChoices_dnd[]
-  levels: Level_dnd[]
+  levels: Level_5e[]
   multiClassing: MultiClassing_dnd
   subclasses: Subclass_5e[]
 };
@@ -83,7 +83,7 @@ type Subclass_5e = {
   source: Source
   subclassFlavor: string | null
   description: string | null
-  levels: Level_dnd[]
+  levels: Level_5e[]
   spells: Spell_dnd[]
   class: { id: number, name: string }
   features: NameDesc[]
@@ -107,6 +107,7 @@ type Race_5e = {
   languages: string[]
   languageDesc: string | null
   speeds: Speed_dnd[]
+  senses: NameValue[]
   traits: Trait_dnd[]
   subraces: Subrace_5e[]
 };
@@ -127,6 +128,8 @@ type Subrace_5e = {
   startingProficiencies: Prof_dnd[]
   languages: string[]
   languageDesc: string | null
+  speeds: Speed_dnd[]
+  senses: NameValue[]
   traits: Trait_dnd[]
   spells: Spell_dnd[]
 };
@@ -167,8 +170,24 @@ type Feat_5e = {
   description: string | null
   prerequisites: Prerequisites_dnd | null
   abilityIncrease: { abilityScore: AbilityScore_dnd, amount: number } | null
-  features: Feature_dnd[]
+  features: Feature_5e[]
   actions: Action_dnd[]
+};
+
+type Feature_5e = {
+  id: number
+  name: string
+  description: string | null
+  lvl: number
+  class: string
+  subclass: string
+};
+
+type Level_5e = {
+  lvl: number
+  spellcasting: Spellcasting_dnd | null
+  classSpecific: Object
+  features: Feature_5e[]
 };
 
 type Item_5e = {

@@ -102,12 +102,12 @@ type Entity_dnd = Character_dnd | Creature_dnd;
 
 type Character_dnd = {
   id: number
+  pubId: string
   kind: 'character'
   ruleset: Ruleset
   user: User
   img: string
   name: string
-  alignment: string | null
   lvl: number
   xp: number
   acOverride: number
@@ -116,8 +116,8 @@ type Character_dnd = {
   maxHp: number
   hp: number
   tempHp: number
-  insp?: boolean
   bardicInsp: BardicInsp_dnd | null
+  insp?: boolean
   abilityScores: AbilityScore_dnd[]
   race: PlayerRace_5e
   subrace: PlayerSubrace_5e | null
@@ -125,9 +125,10 @@ type Character_dnd = {
   background: PlayerBackground_5e | PlayerBackground_2024
   feats: Feat_5e[] | Feat_2024[]
   traits: Trait_dnd[]
-  features: Feature_dnd[]
+  features: Feature_5e[]
   classSpecificValues: Object
-  currentHitDice: Dice_dnd[]
+  hitDice: Dice_dnd[]
+  usedHitDice: Dice_dnd[]
   speeds: Speed_dnd[]
   senses: NameValue[]
   proficiencies: Prof_dnd
@@ -139,6 +140,26 @@ type Character_dnd = {
   languages: string[]
   currency: Cost_dnd[]
   spellcasting: Spellcasting_dnd | null
+  alignment: string | null
+  gender: string | null
+  eyes: string | null
+  size: string | null
+  height: string | null
+  faith: string | null
+  hair: string | null
+  skin: string | null
+  age: number | null
+  weight: number | null
+  appearance: string | null
+  organizations: string | null
+  allies: string | null
+  enemies: string | null
+  backstory: string | null
+  other: string | null
+  personality_traits: string[]
+  ideals: string[]
+  bonds: string[]
+  flaws: string[]
   targets: Token_dnd[]
   statuses: Status_dnd[]
 };
@@ -162,29 +183,12 @@ type CharacterCard_dnd = {
 };
 
 type Trait_dnd = {
-  id: number
   name: string
   description: string | null
-  races: string | null
-  subraces: string | null
+  race: Race_5e | Race_2024
+  subrace: Subrace_5e | Subrace_2024 | null
   profChoices: ProfChoice_dnd[]
   languageChoices: LangChoice_dnd[]
-};
-
-type Feature_dnd = {
-  id: number
-  name: string
-  description: string | null
-  lvl: number
-  class: string
-  subclass: string
-};
-
-type Level_dnd = {
-  lvl: number
-  spellcasting: Spellcasting_dnd | null
-  classSpecific: Object
-  features: Feature_dnd[]
 };
 
 type Creature_dnd = {

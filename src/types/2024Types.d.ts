@@ -10,7 +10,7 @@ type Class_2024 = {
   saves: Skill_dnd[]
   startingItems: Item_2024[]
   startingItemChoices: Item_2024[]
-  levels: Level_dnd[]
+  levels: Level_2024[]
   multiClassing: any[]
   subclasses: Subclass_2024[]
   features: NameDesc[]
@@ -30,7 +30,7 @@ type Subclass_2024 = {
   name: string
   subclassFlavor: string | null
   desc: string | null
-  levels: Level_dnd[]
+  levels: Level_2024[]
   spells: Spell_dnd[]
   class: { id: number, name: string }
   features: NameDesc[]
@@ -68,6 +68,22 @@ type Feat_2024 = {
   description: string | null
   prerequisites: Prerequisites_dnd | null
   abilityIncrease: { abilityScore: AbilityScore_dnd, amount: number } | null
-  features: Feature_dnd[]
+  features: Feature_2024[]
   actions: Action_dnd[]
+};
+
+type Feature_2024 = {
+  id: number
+  name: string
+  description: string | null
+  lvl: number
+  class: string
+  subclass: string
+};
+
+type Level_2024 = {
+  lvl: number
+  spellcasting: Spellcasting_dnd | null
+  classSpecific: Object
+  features: Feature_2024[]
 };

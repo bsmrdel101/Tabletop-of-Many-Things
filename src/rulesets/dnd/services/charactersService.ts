@@ -12,7 +12,7 @@ interface NewCharacter {
   backgroundId: number
   feats: Feat_5e[] | Feat_2024[]
   traits: Trait_dnd[]
-  features: Feature_dnd[]
+  features: Feature_5e[]
   classSpecificValues: Object
   speeds: Speed_dnd[]
   senses: NameValue[]
