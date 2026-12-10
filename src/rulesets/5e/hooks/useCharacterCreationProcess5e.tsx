@@ -17,6 +17,8 @@ import { getBackgrounds } from "@/rulesets/5e/services/backgroundsService";
 import { characterCreationProcess5eAtom } from "../scripts/atoms/state";
 import HitPointsStep, { isHitPointsComplete } from "../components/modification-processes/character-creation/HitPointsStep/HitPointsStep";
 import { addCharacter } from "@/rulesets/dnd/services/charactersService";
+import { getSkills } from "@/rulesets/dnd/services/skillsService";
+import { getAbilityScoreMod } from "@/rulesets/dnd/scripts/utils";
 
 interface Props {
   setShowCharacterCreation: (value: boolean) => void
@@ -127,6 +129,8 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
   };
 
   const onFinish = async () => {
+    if (!character.race || !character.background) return;
+
     const proficiencies: Prof_dnd = Object.fromEntries(
       Object.entries(character.proficiencies).map(([category, values]) => [
         category,
@@ -134,17 +138,26 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       ])
     ) as Prof_dnd;
 
-    const skills: Skill_dnd[] = [];
+    const skills: Skill_dnd[] = (await getSkills({ gameId: game?.pubId ?? null, worldId: null })).map((skill) => {
+      if (character.skills.some((s) => s.name === skill.name)) {
+        return { ...skill, proficient: true };
+      }
+      return skill;
+    });
+
+    const constitution = getAbilityScoreMod(character.abilityScores.find((a) => a.name === 'Constitution')?.value ?? 0);
+    const maxHp = character.maxHp > 0 ? character.maxHp : character.classes[0].hitDice + constitution;
 
     const newCharacter = {
+      imgId: 1,
       ruleset: '5e' as Ruleset,
       name: character.name,
-      maxHp: character.maxHp,
+      maxHp,
       abilityScores: character.abilityScores,
-      race: character.race,
-      subrace: character.subrace,
+      raceId: character.race.id,
+      subraceId: character.subrace?.id ?? null,
       classes: character.classes,
-      background: character.background,
+      backgroundId: character.background.id,
       feats: character.feats,
       traits: character.traits,
       features: character.features,
@@ -153,13 +166,15 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       senses: character.senses,
       proficiencies,
       skills,
+      items: character.items,
       resistances: character.resistances,
       vulnerabilities: character.vulnerabilities,
       condImmunities: character.condImmunities,
       dmgImmunities: character.dmgImmunities,
       languages: character.languages,
       currency: character.currency,
-      spellcasting: character.spellcasting
+      spellSlots: character.spellcasting?.spellSlots ?? null,
+      pactSlots: character.spellcasting?.pactSlots ?? null
     };
 
     await addCharacter(newCharacter);

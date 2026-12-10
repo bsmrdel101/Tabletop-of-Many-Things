@@ -1,14 +1,15 @@
 import api from "@/scripts/config/axios";
 
 interface NewCharacter {
+  imgId: number
   ruleset: Ruleset
   name: string
   maxHp: number
   abilityScores: AbilityScore_dnd[]
-  race: Race_5e | null
-  subrace: Subrace_5e | null
+  raceId: number
+  subraceId: number | null
   classes: PlayerClass_5e[] | PlayerClass_2024[]
-  background: Background_5e | Background_2024 | null
+  backgroundId: number
   feats: Feat_5e[] | Feat_2024[]
   traits: Trait_dnd[]
   features: Feature_dnd[]
@@ -17,13 +18,15 @@ interface NewCharacter {
   senses: NameValue[]
   proficiencies: Prof_dnd
   skills: Skill_dnd[]
+  items: ItemSelection_dnd[]
   resistances: string[]
   vulnerabilities: string[]
   condImmunities: string[]
   dmgImmunities: string[]
   languages: string[]
   currency: Cost_dnd[]
-  spellcasting: Spellcasting_dnd | null
+  spellSlots: SpellSlots_dnd | null
+  pactSlots: PactSlots_dnd | null
 }
 
 
@@ -58,7 +61,7 @@ export const getCharacterById = async (id: number): Promise<Character_dnd | null
 
 export const addCharacter = async (character: NewCharacter) => {
   try {
-    await api.post(`/api/v1/dnd/characters`, { character });
+    await api.post(`/api/v1/dnd/characters`, character);
   } catch (error) {
     console.error(error);
   }

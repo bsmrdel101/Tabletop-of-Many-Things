@@ -119,6 +119,7 @@ export default function HitPointsStep({ character, updateCharacter }: Props) {
 }
 
 export const isHitPointsComplete = (character: CharacterDraft_5e, process: CharacterCreationProcess_5e): boolean => {
+  if (character.lvl === 1) return true;
   if (process.hitPointMethod === 'average') return character.maxHp > 0;
   if (process.hitPointMethod !== 'roll' || character.classes.reduce((acc, c) => acc + c.lvl, 0) < character.lvl) return false;
 

@@ -119,10 +119,10 @@ type Character_dnd = {
   insp?: boolean
   bardicInsp: BardicInsp_dnd | null
   abilityScores: AbilityScore_dnd[]
-  race: PlayerRace_5e | null
+  race: PlayerRace_5e
   subrace: PlayerSubrace_5e | null
   classes: PlayerClass_5e[] | PlayerClass_2024[]
-  background: PlayerBackground_5e | PlayerBackground_2024 | null
+  background: PlayerBackground_5e | PlayerBackground_2024
   feats: Feat_5e[] | Feat_2024[]
   traits: Trait_dnd[]
   features: Feature_dnd[]
@@ -256,9 +256,9 @@ type Speed_dnd = {
 
 type AbilityScoreName_dnd = 'Strength' | 'Dexterity' | 'Constitution' | 'Intelligence' | 'Wisdom' | 'Charisma';
 type AbilityScore_dnd = {
-  id: number
   name: AbilityScoreName_dnd
   value: number
+  mod: number
   prof: boolean
 };
 
@@ -341,7 +341,7 @@ type Spellcasting_dnd = {
   ability: string
   class: string
   cantripsKnown: number
-  slots: SpellSlots_dnd
+  spellSlots: SpellSlots_dnd
   pactSlots: PactSlots_dnd
   spells: Spell_dnd[]
 };
