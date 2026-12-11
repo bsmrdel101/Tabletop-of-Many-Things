@@ -176,14 +176,14 @@ type Feat_5e = {
 
 type Feature_5e = {
   id: number
+  source: string
   name: string
   description: string | null
   lvl: number
-  class: string
-  subclass: string
 };
 
 type Level_5e = {
+  id: number
   lvl: number
   spellcasting: Spellcasting_dnd | null
   classSpecific: Object
