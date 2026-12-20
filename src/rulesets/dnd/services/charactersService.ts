@@ -1,3 +1,4 @@
+import { showError } from "@/components/library/Errors";
 import api from "@/scripts/config/axios";
 
 interface NewCharacter {
@@ -17,7 +18,7 @@ interface NewCharacter {
   speeds: Speed_dnd[]
   senses: NameValue[]
   proficiencies: Prof_dnd
-  skills: Skill_dnd[]
+  skills: PlayerSkill_dnd[]
   items: ItemSelection_dnd[]
   resistances: string[]
   vulnerabilities: string[]
@@ -42,7 +43,7 @@ export const getCharactersByUser = async (): Promise<CharacterCard_dnd[]> => {
     const res = await api.get(`/api/v1/dnd/characters`);
     return res.data;
   } catch (error) {
-    console.error(error);
+    showError(error);
     return [];
   }
 };
@@ -52,7 +53,7 @@ export const getCharacterById = async (id: number): Promise<Character_dnd | null
     const res = await api.get(`/api/v1/dnd/characters/${id}`);
     return parseCharacter5eData(res.data);
   } catch (error) {
-    console.error(error);
+    showError(error);
     return null;
   }
 };
@@ -61,9 +62,21 @@ export const getCharacterById = async (id: number): Promise<Character_dnd | null
 
 export const addCharacter = async (character: NewCharacter) => {
   try {
-    await api.post(`/api/v1/dnd/characters`, character);
+    const res = await api.post(`/api/v1/dnd/characters`, character);
+    const id = res.data;
+    if (id === 0) throw new Error('Failed to create character');
+    
+    await addSkillsToCharacter(id, character.skills);
   } catch (error) {
-    console.error(error);
+    showError(error);
+  }
+};
+
+export const addSkillsToCharacter = async (characterId: number, skills: PlayerSkill_dnd[]) => {
+  try {
+    await api.post(`/api/v1/dnd/characters/skills`, { characterId, skills });
+  } catch (error) {
+    showError(error);
   }
 };
 
@@ -73,7 +86,7 @@ export const editCharacterHealth = async (id: number, hp: number, tempHp: number
   try {
     await api.patch(`/api/v1/dnd/characters/health`, { id, hp, tempHp });
   } catch (error) {
-    console.error(error);
+    showError(error);
   }
 };
 
@@ -81,7 +94,7 @@ export const editCharacterMaxHp = async (id: number, maxHpMod: number, maxHpOver
   try {
     await api.patch(`/api/v1/dnd/characters/max-hp`, { id, maxHpMod, maxHpOverride, maxHpDmg, maxHp });
   } catch (error) {
-    console.error(error);
+    showError(error);
   }
 };
 
@@ -89,7 +102,7 @@ export const editCharacterInspiration = async (id: number, insp: boolean) => {
   try {
     await api.patch(`/api/v1/dnd/characters/insp`, { id, insp });
   } catch (error) {
-    console.error(error);
+    showError(error);
   }
 };
 
@@ -99,7 +112,7 @@ export const editCharacter = async (character: Character_dnd) => {
   try {
     await api.put(`/api/v1/dnd/characters`, character);
   } catch (error) {
-    console.error(error);
+    showError(error);
   }
 };
 
@@ -109,6 +122,6 @@ export const deleteCharacter = async (id: number) => {
   try {
     await api.delete(`/api/v1/dnd/characters/${id}`);
   } catch (error) {
-    console.error(error);
+    showError(error);
   }
 };

@@ -138,12 +138,15 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       ])
     ) as Prof_dnd;
 
-    const skills: Skill_dnd[] = (await getSkills({ gameId: game?.pubId ?? null, worldId: null })).map((skill) => {
-      if (character.skills.some((s) => s.name === skill.name)) {
-        return { ...skill, proficient: true };
-      }
-      return skill;
-    });
+    const skillsRes = await getSkills({ gameId: game?.pubId ?? null, worldId: game?.worldId ?? null });
+    const skills: PlayerSkill_dnd[] = skillsRes
+      .map((skill) => {
+        if (character.skills.some((s) => s.name === skill.name)) {
+          return { ...skill, skillId: skill.id, proficient: true, mod: 0 };
+        }
+        return { ...skill, skillId: skill.id, mod: 0, proficient: false };
+      })
+      .filter((skill) => skill?.proficient);
 
     const constitution = getAbilityScoreMod(character.abilityScores.find((a) => a.name === 'Constitution')?.value ?? 0);
     const maxHp = character.maxHp > 0 ? character.maxHp : character.classes[0].hitDice + constitution;

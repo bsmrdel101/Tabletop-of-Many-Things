@@ -124,7 +124,7 @@ export default function ClassOptionsStepItems({ character, updateCharacter }: Pr
     if (customChoice) {
       const search: SearchItems_5e = {
         gameId: game?.pubId ?? null,
-        worldId: null,
+        worldId: game?.worldId ?? null,
         name: null,
         type: getItemCategory(choice, optionIndex),
         weaponType: getWeaponType(choice.description),

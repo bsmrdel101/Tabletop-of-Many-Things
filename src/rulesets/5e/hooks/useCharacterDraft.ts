@@ -86,7 +86,6 @@ export const CharacterDraft5e = {
 
   removeClassLevel(character: CharacterDraft_5e, selectedClass: Class_5e): CharacterDraft_5e {
     const existingClass = character.classes.find((c) => c.classId === selectedClass.id);
-
     if (!existingClass) return character;
 
     const classes = character.classes

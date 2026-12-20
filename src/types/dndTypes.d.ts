@@ -132,7 +132,7 @@ type Character_dnd = {
   speeds: Speed_dnd[]
   senses: NameValue[]
   proficiencies: Prof_dnd
-  skills: Skill_dnd[]
+  skills: PlayerSkill_dnd[]
   resistances: string[]
   vulnerabilities: string[]
   condImmunities: string[]
@@ -224,12 +224,21 @@ type Creature_dnd = {
   statuses: Status_dnd[]
 };
 
-type Skill_dnd = {
+type PlayerSkill_dnd = {
   id: number
+  skillId: number
+  source: Source
   name: string
-  type: string
+  abilityScore: string
   mod: number
   proficient: boolean
+};
+
+type Skill_dnd = {
+  id: number
+  source: Source
+  name: string
+  abilityScore: string
 };
 
 type Prof_dnd = {
