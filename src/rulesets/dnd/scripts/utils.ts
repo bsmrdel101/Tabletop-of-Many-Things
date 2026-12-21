@@ -3,7 +3,8 @@ import { numPrefix } from "@/scripts/tools/utils";
 
 export const formatCharacterCardClasses = (classes: { name: string, lvl: number, subclass: string | null }[]): string => {
   return classes.map((c) => {
-    return `${c.subclass ?? ''} ${c.name} lvl ${c.lvl}`.trim();
+    const lvl = classes.length > 1 ? `lvl ${c.lvl}` : '';
+    return `${c.subclass ?? ''} ${c.name} ${lvl}`.trim();
   }).join(' / ');
 };
 

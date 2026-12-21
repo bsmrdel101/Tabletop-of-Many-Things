@@ -2,7 +2,7 @@ import { showError } from "@/components/library/Errors";
 import api from "@/scripts/config/axios";
 
 interface NewCharacter {
-  imgId: number
+  assetId: number
   ruleset: Ruleset
   name: string
   maxHp: number
@@ -38,7 +38,7 @@ const parseCharacter5eData = (character: any) => {
 
 // === GET routes === //
 
-export const getCharactersByUser = async (): Promise<CharacterCard_dnd[]> => {
+export const getCharacters = async (): Promise<CharacterCard_dnd[]> => {
   try {
     const res = await api.get(`/api/v1/dnd/characters`);
     return res.data;

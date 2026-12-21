@@ -153,7 +153,7 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
     const maxHp = character.maxHp > 0 ? character.maxHp : character.classes[0].hitDice + constitution;
 
     const newCharacter = {
-      imgId: 1,
+      assetId: 1,
       ruleset: '5e' as Ruleset,
       name: character.name,
       maxHp,

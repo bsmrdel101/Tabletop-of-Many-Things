@@ -15,9 +15,10 @@ export default function CharacterCard({ character, deleteFn }: Props) {
       <Img className="character-card__pic" src={character.img} alt="Character image" />
       <div>
         <h3 data-testid="name">{ character.name } <span><em>Lvl { character.lvl }</em></span></h3>
-        <p><strong>CLASSES:</strong> { formatCharacterCardClasses(character.classes) }</p>
-        <p><strong>RACE:</strong> { character.race }{ character.subrace ? ` (${character.subrace})` : '' }</p>
-        <p><strong>BACKGROUND:</strong> { character.background }</p>
+        <p>
+          { character.race }{ character.subrace ? ` (${character.subrace})` : '' }
+          , { formatCharacterCardClasses(character.classes) }
+        </p>
         <Button
           variants={['dark', 'thin', 'link']}
           className="character-card__open-btn"

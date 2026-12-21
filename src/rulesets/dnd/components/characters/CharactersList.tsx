@@ -1,6 +1,6 @@
 import CharacterCard from "./CharacterCard";
 import Button from "@/components/library/Button";
-import { deleteCharacter, getCharactersByUser } from "@/rulesets/dnd/services/charactersService";
+import { deleteCharacter, getCharacters } from "@/rulesets/dnd/services/charactersService";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import CharacterCreationProcess5e from "@/rulesets/5e/components/modification-processes/character-creation/CharacterCreationProcess5e";
@@ -12,7 +12,7 @@ export default function CharactersList() {
 
   const { data: characters = [], refetch, isFetched } = useQuery<CharacterCard_dnd[]>({
     queryKey: ['characters'],
-    queryFn: getCharactersByUser
+    queryFn: getCharacters
   });
 
   const handleDelete = async (character: CharacterCard_dnd) => {

@@ -175,7 +175,7 @@ type CharacterCard_dnd = {
   name: string
   img: string
   lvl: number
-  race: string | null
+  race: string
   subrace: string | null
   classes: { name: string, lvl: number, subclass: string | null }[]
   background: string
