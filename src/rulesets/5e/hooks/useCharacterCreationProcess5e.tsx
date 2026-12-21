@@ -145,8 +145,9 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
           return { ...skill, skillId: skill.id, proficient: true, mod: 0 };
         }
         return { ...skill, skillId: skill.id, mod: 0, proficient: false };
-      })
-      .filter((skill) => skill?.proficient);
+      });
+
+    const items = character.items.filter((item) => item.itemId);
 
     const constitution = getAbilityScoreMod(character.abilityScores.find((a) => a.name === 'Constitution')?.value ?? 0);
     const maxHp = character.maxHp > 0 ? character.maxHp : character.classes[0].hitDice + constitution;
@@ -169,7 +170,7 @@ export default function useCharacterCreationProcess5e({ setShowCharacterCreation
       senses: character.senses,
       proficiencies,
       skills,
-      items: character.items,
+      items,
       resistances: character.resistances,
       vulnerabilities: character.vulnerabilities,
       condImmunities: character.condImmunities,

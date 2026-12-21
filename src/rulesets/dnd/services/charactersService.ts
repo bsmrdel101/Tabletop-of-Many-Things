@@ -66,7 +66,17 @@ export const addCharacter = async (character: NewCharacter) => {
     const id = res.data;
     if (id === 0) throw new Error('Failed to create character');
     
+    await addClassesToCharacter(id, character.classes);
     await addSkillsToCharacter(id, character.skills);
+    if (character.items.length > 0) await addItemsToCharacter(id, character.items as any[]);
+  } catch (error) {
+    showError(error);
+  }
+};
+
+export const addClassesToCharacter = async (characterId: number, classes: PlayerClass_5e[] | PlayerClass_2024[]) => {
+  try {
+    await api.post(`/api/v1/dnd/characters/classes`, { characterId, classes });
   } catch (error) {
     showError(error);
   }
@@ -75,6 +85,14 @@ export const addCharacter = async (character: NewCharacter) => {
 export const addSkillsToCharacter = async (characterId: number, skills: PlayerSkill_dnd[]) => {
   try {
     await api.post(`/api/v1/dnd/characters/skills`, { characterId, skills });
+  } catch (error) {
+    showError(error);
+  }
+};
+
+export const addItemsToCharacter = async (characterId: number, items: Item_5e[]) => {
+  try {
+    await api.post(`/api/v1/dnd/characters/items`, { characterId, items });
   } catch (error) {
     showError(error);
   }
