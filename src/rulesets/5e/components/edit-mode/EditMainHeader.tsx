@@ -21,7 +21,7 @@ interface Props {
   characterId: number
   characterImg: string
   characterName: string
-  characterClasses: PlayerClass_5e[] | PlayerClass_2024[]
+  characterClasses: PlayerClass_5e[]
   characterRace: PlayerRace_5e | null
   characterSubrace: PlayerSubrace_5e | null
   characterBackground: PlayerBackground_5e | null

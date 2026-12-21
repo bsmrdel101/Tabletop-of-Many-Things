@@ -9,10 +9,10 @@ import Img from "@/components/library/Img";
 interface Props {
   characterImg: string
   characterName: string
-  characterClasses: PlayerClass_5e[] | PlayerClass_2024[]
+  characterClasses: PlayerClass_dnd[]
   characterRace: PlayerRace_5e | null
   characterSubrace: PlayerSubrace_5e | null
-  characterBackground: PlayerBackground_5e | PlayerBackground_2024 | null
+  characterBackground: PlayerBackground_dnd | null
   characterXp: number
   characterLvl: number
 }

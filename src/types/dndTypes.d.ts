@@ -66,7 +66,7 @@ type DCRollResult_dnd = {
 type Prerequisites_dnd = {
   abilityScore?: AbilityScore_dnd
   lvl?: number
-  classLvl?: { class: Class_5e | Class_2024, lvl: number }
+  classLvl?: { class: Class_dnd, lvl: number }
   minValue?: number
 };
 
@@ -100,69 +100,14 @@ type Map_dnd = {
 
 type Entity_dnd = Character_dnd | Creature_dnd;
 
-type Character_dnd = {
-  id: number
-  pubId: string
-  kind: 'character'
-  ruleset: Ruleset
-  user: User
-  img: string
-  name: string
-  lvl: number
-  xp: number
-  acOverride: number
-  ac: number
-  maxHpOverride: number
-  maxHp: number
-  hp: number
-  tempHp: number
-  bardicInsp: BardicInsp_dnd | null
-  insp?: boolean
-  abilityScores: AbilityScore_dnd[]
-  race: PlayerRace_5e
-  subrace: PlayerSubrace_5e | null
-  classes: PlayerClass_5e[] | PlayerClass_2024[]
-  background: PlayerBackground_5e | PlayerBackground_2024
-  feats: Feat_5e[] | Feat_2024[]
-  traits: Trait_dnd[]
-  features: Feature_5e[]
-  classSpecificValues: Object
-  hitDice: Dice_dnd[]
-  usedHitDice: Dice_dnd[]
-  speeds: Speed_dnd[]
-  senses: NameValue[]
-  proficiencies: Prof_dnd
-  skills: PlayerSkill_dnd[]
-  resistances: string[]
-  vulnerabilities: string[]
-  condImmunities: string[]
-  dmgImmunities: string[]
-  languages: string[]
-  currency: Cost_dnd[]
-  spellcasting: Spellcasting_dnd | null
-  alignment: string | null
-  gender: string | null
-  eyes: string | null
-  size: string | null
-  height: string | null
-  faith: string | null
-  hair: string | null
-  skin: string | null
-  age: number | null
-  weight: number | null
-  appearance: string | null
-  organizations: string | null
-  allies: string | null
-  enemies: string | null
-  backstory: string | null
-  other: string | null
-  personality_traits: string[]
-  ideals: string[]
-  bonds: string[]
-  flaws: string[]
-  targets: Token_dnd[]
-  statuses: Status_dnd[]
-};
+type Character_dnd = Character_5e | Character_2024;
+type Class_dnd = Class_5e | Class_2024;
+type PlayerClass_dnd = PlayerClass_5e | PlayerClass_2024;
+type PlayerBackground_dnd = PlayerBackground_5e | PlayerBackground_2024;
+type Race_dnd = Race_5e | Race_2024;
+type Subrace_dnd = Subrace_5e | Subrace_2024;
+type Feat_dnd = Feat_5e | Feat_2024;
+type Item_dnd = Item_5e | Item_2024;
 
 type BardicInsp_dnd = {
   type: number
@@ -185,8 +130,8 @@ type CharacterCard_dnd = {
 type Trait_dnd = {
   name: string
   description: string | null
-  race: Race_5e | Race_2024
-  subrace: Subrace_5e | Subrace_2024 | null
+  race: Race_dnd
+  subrace: Subrace_dnd | null
   profChoices: ProfChoice_dnd[]
   languageChoices: LangChoice_dnd[]
 };

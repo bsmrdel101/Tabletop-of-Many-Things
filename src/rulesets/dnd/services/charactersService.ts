@@ -9,9 +9,9 @@ interface NewCharacter {
   abilityScores: AbilityScore_dnd[]
   raceId: number
   subraceId: number | null
-  classes: PlayerClass_5e[] | PlayerClass_2024[]
+  classes: PlayerClass_dnd[]
   backgroundId: number
-  feats: Feat_5e[] | Feat_2024[]
+  feats: Feat_dnd[]
   traits: Trait_dnd[]
   features: Feature_5e[]
   classSpecificValues: Object
@@ -74,7 +74,7 @@ export const addCharacter = async (character: NewCharacter) => {
   }
 };
 
-export const addClassesToCharacter = async (characterId: number, classes: PlayerClass_5e[] | PlayerClass_2024[]) => {
+export const addClassesToCharacter = async (characterId: number, classes: PlayerClass_dnd[]) => {
   try {
     await api.post(`/api/v1/dnd/characters/classes`, { characterId, classes });
   } catch (error) {
@@ -90,7 +90,7 @@ export const addSkillsToCharacter = async (characterId: number, skills: PlayerSk
   }
 };
 
-export const addItemsToCharacter = async (characterId: number, items: Item_5e[]) => {
+export const addItemsToCharacter = async (characterId: number, items: Item_dnd[]) => {
   try {
     await api.post(`/api/v1/dnd/characters/items`, { characterId, items });
   } catch (error) {

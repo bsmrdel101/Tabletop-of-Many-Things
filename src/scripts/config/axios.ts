@@ -5,7 +5,7 @@ import { CookieJar } from 'tough-cookie';
 
 const getUrl = () => {
   if (import.meta.env.PROD) {
-    return 'https://api.tabletop-of-many-things.com';
+    return 'https://api.tabletopofmanythings.com';
   } else if (import.meta.env.VITE_NODE_ENV === 'test') {
     return 'http://localhost:8001';
   } else {

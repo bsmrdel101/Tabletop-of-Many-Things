@@ -51,6 +51,69 @@ type CharacterDraftSettings_5e = {
   tashasRaceRules: boolean
 };
 
+type Character_5e = {
+  id: number
+  pubId: string
+  kind: 'character'
+  ruleset: Ruleset
+  user: User
+  img: string
+  name: string
+  lvl: number
+  xp: number
+  acOverride: number
+  ac: number
+  maxHpOverride: number
+  maxHp: number
+  hp: number
+  tempHp: number
+  bardicInsp: BardicInsp_dnd | null
+  abilityScores: AbilityScore_dnd[]
+  race: PlayerRace_5e
+  subrace: PlayerSubrace_5e | null
+  classes: PlayerClass_5e[]
+  background: PlayerBackground_5e
+  feats: Feat_5e[]
+  traits: Trait_dnd[]
+  features: Feature_5e[]
+  classSpecificValues: Object
+  hitDice: Dice_dnd[]
+  usedHitDice: Dice_dnd[]
+  speeds: Speed_dnd[]
+  senses: NameValue[]
+  proficiencies: Prof_dnd
+  skills: PlayerSkill_dnd[]
+  resistances: string[]
+  vulnerabilities: string[]
+  condImmunities: string[]
+  dmgImmunities: string[]
+  languages: string[]
+  currency: Cost_dnd[]
+  spellcasting: Spellcasting_dnd | null
+  alignment: string | null
+  gender: string | null
+  eyes: string | null
+  size: string | null
+  height: string | null
+  faith: string | null
+  hair: string | null
+  skin: string | null
+  age: number | null
+  weight: number | null
+  appearance: string | null
+  organizations: string | null
+  allies: string | null
+  enemies: string | null
+  backstory: string | null
+  other: string | null
+  personality_traits: string[]
+  ideals: string[]
+  bonds: string[]
+  flaws: string[]
+  targets: Token_dnd[]
+  statuses: Status_dnd[]
+};
+
 type Class_5e = {
   id: number
   img: string | null

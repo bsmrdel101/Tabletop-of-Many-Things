@@ -1,3 +1,67 @@
+type Character_2024 = {
+  id: number
+  pubId: string
+  kind: 'character'
+  ruleset: Ruleset
+  user: User
+  img: string
+  name: string
+  lvl: number
+  xp: number
+  acOverride: number
+  ac: number
+  maxHpOverride: number
+  maxHp: number
+  hp: number
+  tempHp: number
+  bardicInsp: BardicInsp_dnd | null
+  insp: boolean
+  abilityScores: AbilityScore_dnd[]
+  race: PlayerRace_2024
+  subrace: PlayerSubrace_2024 | null
+  classes: PlayerClass_2024[]
+  background: PlayerBackground_2024
+  feats: Feat_2024[]
+  traits: Trait_dnd[]
+  features: Feature_2024[]
+  classSpecificValues: Object
+  hitDice: Dice_dnd[]
+  usedHitDice: Dice_dnd[]
+  speeds: Speed_dnd[]
+  senses: NameValue[]
+  proficiencies: Prof_dnd
+  skills: PlayerSkill_dnd[]
+  resistances: string[]
+  vulnerabilities: string[]
+  condImmunities: string[]
+  dmgImmunities: string[]
+  languages: string[]
+  currency: Cost_dnd[]
+  spellcasting: Spellcasting_dnd | null
+  alignment: string | null
+  gender: string | null
+  eyes: string | null
+  size: string | null
+  height: string | null
+  faith: string | null
+  hair: string | null
+  skin: string | null
+  age: number | null
+  weight: number | null
+  appearance: string | null
+  organizations: string | null
+  allies: string | null
+  enemies: string | null
+  backstory: string | null
+  other: string | null
+  personality_traits: string[]
+  ideals: string[]
+  bonds: string[]
+  flaws: string[]
+  targets: Token_dnd[]
+  statuses: Status_dnd[]
+};
+
 type Class_2024 = {
   id: number
   playerClassId: number
