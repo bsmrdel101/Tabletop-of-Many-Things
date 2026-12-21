@@ -13,9 +13,8 @@ describe('getModifier', () => {
     const entity = createEntity([
       {
         id: 1,
-        level: null,
         source: { id: 1, name: 'Test', type: 'test' },
-        duration: { type: 'permanent', remaining: null },
+        duration: { type: 'permanent' },
         effects: [
           { stat: 'maxHp', modifier: 5 },
           { stat: 'ac', modifier: 2 }
@@ -23,9 +22,8 @@ describe('getModifier', () => {
       },
       {
         id: 2,
-        level: null,
         source: { id: 2, name: 'Test', type: 'test' },
-        duration: { type: 'permanent', remaining: null },
+        duration: { type: 'permanent' },
         effects: [{ stat: 'maxHp', modifier: -3 }]
       }
     ]);
@@ -37,9 +35,8 @@ describe('getModifier', () => {
     const entity = createEntity([
       {
         id: 1,
-        level: null,
         source: { id: 1, name: 'Test', type: 'test' },
-        duration: { type: 'permanent', remaining: null },
+        duration: { type: 'permanent' },
         effects: [{ stat: 'ac', modifier: 2 }]
       }
     ]);

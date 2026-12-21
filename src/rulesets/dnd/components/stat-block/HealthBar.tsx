@@ -13,18 +13,20 @@ export default function HealthBar({ character }: Props) {
   const animationFrame = useRef<number | null>(null);
   const tempHpColor = 'var(--temp-hp)';
   const easing = 0.1;
+  // @ts-expect-error maxHpDmg will be handled when the health bar is revised.
+  const maxHpDmg = character.maxHpDmg ?? 0;
   const currentHp = useRef(character.hp);
   const currentTempHp = useRef(character.tempHp);
-  const currentMaxHp = useRef(character.maxHp - character.maxHpDmg);
+  const currentMaxHp = useRef(character.maxHp - maxHpDmg);
   const targetHp = useRef(character.hp);
   const targetTempHp = useRef(character.tempHp);
-  const targetMaxHp = useRef(character.maxHp - character.maxHpDmg);
-  const isBelowMaxHp = character.maxHp - character.maxHpDmg <= 0 && character.maxHpOverride === 0;
+  const targetMaxHp = useRef(character.maxHp - maxHpDmg);
+  const isBelowMaxHp = character.maxHp - maxHpDmg <= 0 && character.maxHpOverride === 0;
 
   useEffect(() => {
     targetHp.current = character.hp;
     targetTempHp.current = character.tempHp;
-    targetMaxHp.current = character.maxHp - character.maxHpDmg;
+    targetMaxHp.current = character.maxHp - maxHpDmg;
 
     const animate = () => {
       // ease towards targets
@@ -86,7 +88,7 @@ export default function HealthBar({ character }: Props) {
     return () => {
       if (animationFrame.current) cancelAnimationFrame(animationFrame.current);
     };
-  }, [character.hp, character.tempHp, character.maxHp, character.maxHpDmg]);
+  }, [character.hp, character.tempHp, character.maxHp, maxHpDmg]);
 
 
   return (

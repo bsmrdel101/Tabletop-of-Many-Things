@@ -3,7 +3,7 @@ import { profFromLvl } from "@/rulesets/dnd/scripts/gameSystemsInfo";
 import { numPrefix } from "@/scripts/tools/utils";
 import { useState } from "react";
 import EditArmorDialog from "./dialogs/EditArmorDialog";
-import { rollInit } from "../../scripts/gameplayMechanics";
+import { rollInitiative } from "../../scripts/gameplayMechanics";
 import Img from "@/components/library/Img";
 import { statManager } from "../../scripts/statManager";
 
@@ -31,7 +31,7 @@ export default function MainStats({ character }: Props) {
           <BoxStat title="Proficiency">
             <p>+{ profFromLvl(character.lvl) }</p>
           </BoxStat>
-          <BoxStat title="Initiative" onClick={() => rollInit(init)}>
+          <BoxStat title="Initiative" onClick={() => rollInitiative(init)}>
             <p>{ numPrefix(init) }</p>
           </BoxStat>
         </div>

@@ -21,7 +21,7 @@ interface Props {
   characterId: number
   characterImg: string
   characterName: string
-  characterClasses: PlayerClass_5e[]
+  characterClasses: PlayerClass_dnd[]
   characterRace: PlayerRace_5e | null
   characterSubrace: PlayerSubrace_5e | null
   characterBackground: PlayerBackground_5e | null
@@ -35,7 +35,7 @@ function EditMainHeader({ characterId, characterImg, characterName, characterCla
   const [room] = useAtom<string>(roomAtom);
   const [game] = useAtom<Game | null>(gameAtom);
   const [name, setName] = useState(characterName);
-  const [playerClasses, setPlayerClasses] = useState<PlayerClass_5e[]>(characterClasses as PlayerClass_5e[]);
+  const [playerClasses, setPlayerClasses] = useState<PlayerClass_dnd[]>(characterClasses);
   const [playerRace, setPlayerRace] = useState<PlayerRace_5e | null>(characterRace);
   const [selectClassModalOpen, setSelectClassModalOpen] = useState(false);
 
@@ -63,13 +63,13 @@ function EditMainHeader({ characterId, characterImg, characterName, characterCla
       return alert('Name cannot be empty.');
     }
 
-    const character = { ...res, name: name, classes: playerClasses };
+    const character = { ...res, name };
     emitServerEvent('UPDATE_PLAYER', [character, room]);
     editCharacter(character);
   };
 
   useAutoSave<string>(name, handleSave);
-  useAutoSave<PlayerClass_5e[]>(playerClasses, handleSave);
+  useAutoSave<PlayerClass_dnd[]>(playerClasses, handleSave);
 
   const handleAddClass = async (c: Class_5e) => {
     // const newClass = await playerManager.addClass(characterId, c, playerClasses);

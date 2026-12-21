@@ -19,7 +19,7 @@ function AbilityScores({ abilityScores }: Props) {
       {abilityScores.map((abilityScore: AbilityScore_dnd) => {
         return (
           <AbilityScore
-            key={abilityScore.id}
+            key={abilityScore.name}
             abilityScore={abilityScore}
             onClick={handleRollCheck}
           />

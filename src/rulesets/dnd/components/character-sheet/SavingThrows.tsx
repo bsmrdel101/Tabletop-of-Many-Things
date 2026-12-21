@@ -23,7 +23,7 @@ function SavingThrows({ abilityScores, lvl }: Props) {
         {abilityScores.map((abilityScore: AbilityScore_dnd) => {
           return (
             <SavingThrow
-              key={abilityScore.id}
+              key={abilityScore.name}
               abilityScore={abilityScore}
               prof={abilityScore.prof ? profFromLvl(lvl) : 0}
               onClick={handleRollCheck}

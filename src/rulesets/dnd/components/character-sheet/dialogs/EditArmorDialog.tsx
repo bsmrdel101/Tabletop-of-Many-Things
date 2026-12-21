@@ -17,7 +17,8 @@ interface Props {
 export default function EditArmorDialog({ open, setOpen, character }: Props) {
   const [room] = useAtom(roomAtom);
   const [form, setForm] = useState({
-    acMod: character.acMod,
+    // @ts-expect-error acMod will be handled when the armor dialog is revised.
+    acMod: character.acMod ?? 0,
     acOverride: character.acOverride,
   });
 

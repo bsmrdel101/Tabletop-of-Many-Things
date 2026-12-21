@@ -1,8 +1,11 @@
 const defaultSettingsDnd: GameSettings = {
   dnd: {
-    ignoreCoinWeight: true,
-    usingXp: false,
-    trackNormalArrows: true
+    useCoinWeight: false,
+    useXp: false,
+    trackNormalArrows: true,
+    manualAbilityEntry: true,
+    buyStartingEquipment: true,
+    tashasRaceRules: false
   }
 };
 
