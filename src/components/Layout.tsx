@@ -30,7 +30,7 @@ export default function Layout({ children }: Props) {
       <Errors />
       <Navbar />
       { children }
-      <Footer />
+      { user && <Footer /> }
     </>
   );
 }
